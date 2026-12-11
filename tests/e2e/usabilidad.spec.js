@@ -41,3 +41,11 @@ test('H1 · los paneles muestran el logo y no la flecha de volver', async ({ bro
     await expect(page.locator('.encabezado [data-atras]')).toHaveCount(0);
   }
 });
+
+test('H2 · "Mis ventas" se llama igual en el botón, la pestaña y el título', async ({ page }) => {
+  await ingresar(page, JOSE);
+  await expect(page.locator('.acciones-productor').getByRole('link', { name: 'Mis ventas' })).toBeVisible();
+  await page.locator('.nav-inferior').getByRole('link', { name: 'Mis ventas' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Mis ventas' })).toBeVisible();
+  await expect(page).toHaveTitle(/Mis ventas/);
+});

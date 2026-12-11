@@ -26,7 +26,7 @@ const FILAS = [
   ['R02', 'productor', 'productor/nuevo-viaje.html', 'Registrar viaje', 'Asistente de 3 pasos', 'RF02 · HU01'],
   ['R03', 'productor', 'productor/mis-viajes.html', 'Mis viajes', 'Inventario y pedidos por separar', 'RF02 · RF04'],
   ['R04', 'productor', 'productor/liquidar.html', 'Liquidar sobrante', 'Descuentos de 10 a 50%', 'RF05 · HU03'],
-  ['R05', 'productor', 'productor/reportes.html', 'Reportes', 'KPI, gráficos y últimos viajes', 'Reportes'],
+  ['R05', 'productor', 'productor/reportes.html', 'Mis ventas', 'KPI, gráficos y últimos viajes', 'Reportes'],
   ['D01', 'diseno', 'diseno/guia-estilos.html', 'Guía de estilos', 'UI Kit: color, tipografía y componentes', ''],
   ['D02', 'diseno', 'diseno/user-flow.html', 'User Flow', 'Flujo de consumidor y productor', ''],
   ['D03', 'diseno', 'diseno/journey-map.html', 'Customer Journey Map', 'Dos mapas con emociones', ''],

@@ -239,7 +239,7 @@ const NAV = {
     ['inicio', 'Inicio', 'productor/panel.html', 'inicio'],
     ['nuevo', 'Nuevo viaje', 'productor/nuevo-viaje.html', 'mas'],
     ['viajes', 'Mis viajes', 'productor/mis-viajes.html', 'camion'],
-    ['reportes', 'Reportes', 'productor/reportes.html', 'grafico'],
+    ['reportes', 'Mis ventas', 'productor/reportes.html', 'grafico'],
   ],
 };
 export function navInferior(rol, activo, { contadorCarrito = 0 } = {}) {
