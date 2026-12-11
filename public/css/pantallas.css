@@ -246,8 +246,8 @@ fieldset.tarjeta > legend + * { clear: both; }
 .pedido__check { font-weight: var(--peso-boton); }
 .pedido__check input { width: var(--icono-lg); height: var(--icono-lg); }
 .viaje-activo h3 { display: flex; align-items: center; gap: var(--esp-2); flex-wrap: wrap; margin: 0; }
-.descuentos { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--esp-2); }
-.btn--descuento { font-size: var(--texto-xl); }
+.descuentos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--esp-2); }
+.btn--descuento { font-size: var(--texto-xl); padding-inline: var(--esp-1); }
 .rejilla--kpi { display: grid; gap: var(--esp-3); grid-template-columns: 1fr 1fr; }
 .rejilla--kpi .kpi .icono { color: var(--color-primario-700); }
 .rejilla--kpi .kpi__cifra { font-size: var(--texto-2xl); }

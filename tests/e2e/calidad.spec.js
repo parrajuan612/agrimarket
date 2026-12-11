@@ -34,3 +34,17 @@ for (const [nombre, celular, rutas] of GRUPOS) {
     expect.soft(violaciones, 'violaciones serias o críticas').toEqual([]);
   });
 }
+
+test('Liquidar con la vista previa de un imperfecto no se sale del ancho a 360 px', async ({ page, request }) => {
+  await reiniciar(request);
+  await page.setViewportSize({ width: 360, height: 800 });
+  await ingresar(page, '3105550101');
+  await page.goto('/productor/liquidar.html', { waitUntil: 'networkidle' });
+  await page.getByRole('button', { name: /Ya llegué/ }).click();
+  const confirmar = page.getByRole('button', { name: /^Sí/ });
+  await expect(page.locator('#activar').or(confirmar).first()).toBeVisible();
+  if (await confirmar.count()) await confirmar.click();
+  await page.locator('#imperfecto').check();
+  await expect(page.locator('#vista-previa .insignia--imperfecto').first()).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+});
