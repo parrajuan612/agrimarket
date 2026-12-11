@@ -1,6 +1,7 @@
 /* Esquemas zod por endpoint. Todas las reglas de entrada se validan aquí (RNF05). */
 import { z } from 'zod';
 import { ErrorApi } from './errores.js';
+import { PRODUCTOS } from './productos.js';
 
 /** Devuelve los datos limpios o lanza 400 con el primer error y el campo afectado. */
 export function validar(esquema, datos) {
@@ -28,3 +29,29 @@ export const esquemaRegistro = z.object({
   finca: z.string().trim().max(80).optional(),
   codigo,
 }).refine((d) => d.celular || d.correo, { message: 'Escribe tu celular o tu correo', path: ['celular'] });
+
+const ESTADOS_VIAJE = ['en_preparacion', 'en_ruta', 'llego', 'cerrado'];
+const punto = z.enum(['norte', 'centro'], { error: 'Elige el punto de encuentro' });
+/** Kilos en pasos de 0,5. */
+const kilos = z.number({ error: 'Escribe los kilos' }).positive('Los kilos deben ser mayores que 0')
+  .max(20000, 'Son demasiados kilos').multipleOf(0.5, 'Usa cantidades de medio en medio kilo');
+const sinRepetidos = (llave) => (lista) => new Set(lista.map((x) => x[llave])).size === lista.length;
+
+export const esquemaFiltroViajes = z.object({
+  q: z.string().trim().max(40).optional(),
+  estado: z.enum(ESTADOS_VIAJE.slice(0, 3), { error: 'Ese estado no existe' }).optional(),
+});
+export const esquemaViaje = z.object({
+  origen: texto('Escribe desde dónde sales'),
+  punto_entrega: punto,
+  fecha_llegada: z.iso.datetime({ offset: true, error: 'Elige el día y la hora de llegada' })
+    .refine((f) => new Date(f) > new Date(), 'La llegada debe ser en el futuro'),
+  productos: z.array(z.object({
+    producto: z.enum(Object.keys(PRODUCTOS), { error: 'Ese producto no está en el catálogo' }),
+    kg: kilos,
+    precio_kg: z.number({ error: 'Escribe el precio por kilo' }).int('El precio va sin decimales')
+      .positive('El precio debe ser mayor que 0').max(1_000_000, 'Revisa el precio'),
+  }), { error: 'Elige al menos un producto' }).min(1, 'Elige al menos un producto')
+    .refine(sinRepetidos('producto'), 'Hay un producto repetido'),
+});
+export const esquemaEstadoViaje = z.object({ estado: z.enum(ESTADOS_VIAJE, { error: 'Ese estado no existe' }) });

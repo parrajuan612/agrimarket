@@ -67,3 +67,59 @@ describe('RF01 · autenticación', () => {
     await request(app).get('/api/auth/yo').set(auth).expect(401);
   });
 });
+
+const manana = () => new Date(Date.now() + 86_400_000).toISOString();
+const viajeNuevo = (cambios = {}) => ({
+  origen: 'Fusagasugá', punto_entrega: 'norte', fecha_llegada: manana(),
+  productos: [{ producto: 'papa', kg: 100, precio_kg: 2800 }], ...cambios,
+});
+const idViaje = (estado) => db.prepare('SELECT id FROM viajes WHERE estado = ?').get(estado).id;
+
+describe('HU01 · viajes', () => {
+  test('el productor publica un viaje y aparece en el catálogo público', async () => {
+    const auth = await ingresar(JOSE);
+    const r = await request(app).post('/api/viajes').set(auth).send(viajeNuevo()).expect(201);
+    assert.equal(r.body.viaje.estado, 'en_preparacion');
+    const catalogo = await request(app).get('/api/viajes').expect(200);
+    assert.ok(catalogo.body.viajes.some((v) => v.id === r.body.viaje.id));
+  });
+
+  test('un consumidor no puede crear viajes (403) y sin sesión es 401', async () => {
+    const auth = await ingresar(LAURA);
+    await request(app).post('/api/viajes').set(auth).send(viajeNuevo()).expect(403);
+    await request(app).post('/api/viajes').send(viajeNuevo()).expect(401);
+  });
+
+  test('rechaza datos inválidos (400) señalando el campo', async () => {
+    const auth = await ingresar(JOSE);
+    const casos = [
+      [{ origen: '' }, 'origen'],
+      [{ productos: [] }, 'productos'],
+      [{ productos: [{ producto: 'papa', kg: 0, precio_kg: 2800 }] }, 'productos.0.kg'],
+      [{ productos: [{ producto: 'papa', kg: 10, precio_kg: 0 }] }, 'productos.0.precio_kg'],
+      [{ productos: [{ producto: 'oro', kg: 10, precio_kg: 10 }] }, 'productos.0.producto'],
+      [{ fecha_llegada: '2020-01-01T10:00:00Z' }, 'fecha_llegada'],
+    ];
+    for (const [cambios, campo] of casos) {
+      const r = await request(app).post('/api/viajes').set(auth).send(viajeNuevo(cambios)).expect(400);
+      assert.equal(r.body.campo, campo);
+    }
+  });
+
+  test('el catálogo filtra y no expone datos de contacto', async () => {
+    const r = await request(app).get('/api/viajes?q=papa&estado=en_ruta').expect(200);
+    assert.equal(r.body.viajes.length, 1);
+    assert.equal(r.body.viajes[0].kg_vendido, 320);
+    assert.equal(r.body.viajes[0].productor.celular, undefined);
+    await request(app).get('/api/viajes/999').expect(404);
+  });
+
+  test('el estado solo avanza en orden y solo lo cambia el dueño', async () => {
+    const id = idViaje('en_ruta');
+    const otro = await ingresar(MARINA);
+    await request(app).patch(`/api/viajes/${id}/estado`).set(otro).send({ estado: 'llego' }).expect(403);
+    const auth = await ingresar(JOSE);
+    await request(app).patch(`/api/viajes/${id}/estado`).set(auth).send({ estado: 'cerrado' }).expect(409);
+    await request(app).patch(`/api/viajes/${id}/estado`).set(auth).send({ estado: 'llego' }).expect(200);
+  });
+});
