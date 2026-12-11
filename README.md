@@ -20,6 +20,22 @@ npm run seed     # borra los datos y recarga los de demostración
 
 La base SQLite se crea en `data/agrimarket.db`; si está vacía, el servidor carga los datos de demostración al arrancar. Ver el [modelo de datos](docs/modelo-datos.md).
 
+## Pruebas
+
+```bash
+npm test         # pruebas de la API (base en memoria)
+```
+
+## API
+
+Prefijo `/api`, JSON, autenticación con `Authorization: Bearer <token>`. Los errores llegan como `{ "error": "...", "campo": "..." }`. La tabla completa de rutas está en el [SDD, sección 8](docs/SDD.md).
+
+## Limitaciones del MVP
+
+- No hay SMS real: el código de verificación es siempre `1234`, así que cualquiera puede entrar a las cuentas de demostración.
+- Con `DEMO=1`, cualquiera puede reiniciar los datos (`POST /api/demo/reiniciar`).
+- En el plan gratuito de Render la base se borra en cada reinicio y se recarga con los datos de ejemplo.
+
 ## Usuarios de demostración
 
 | Rol | Nombre | Celular | Código |

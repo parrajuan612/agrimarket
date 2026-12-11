@@ -71,3 +71,12 @@ export const esquemaReserva = z.object({
     .refine((e) => e.tipo === 'domicilio' || e.punto, { message: 'Elige el punto de encuentro', path: ['punto'] }),
 });
 export const esquemaEstadoPedido = z.object({ estado: z.enum(['separada', 'entregada'], { error: 'Ese estado no existe' }) });
+
+export const esquemaLiquidar = z.object({
+  items: z.array(z.object({
+    viaje_producto_id: idPositivo,
+    descuento_pct: z.literal([10, 20, 30, 50], { error: 'Elige un descuento de 10, 20, 30 o 50 %' }),
+    imperfecto: z.boolean({ error: 'Indica si el producto es imperfecto' }).default(false),
+  }), { error: 'Elige qué productos liquidar' }).min(1, 'Elige qué productos liquidar').max(20)
+    .refine(sinRepetidos('viaje_producto_id'), 'Hay un producto repetido'),
+});

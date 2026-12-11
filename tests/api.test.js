@@ -221,3 +221,45 @@ describe('HU02 · reservas', () => {
     await request(app).patch(url).set(auth).send({ estado: 'separada' }).expect(409);
   });
 });
+
+describe('HU03 · liquidación y ofertas', () => {
+  const liquidacion = (p, cambios = {}) => ({ items: [{ viaje_producto_id: p.id, descuento_pct: 30, imperfecto: true, ...cambios }] });
+
+  test('antes de llegar es 409; al llegar aplica el descuento y aparece en ofertas', async () => {
+    const auth = await ingresar(JOSE);
+    const papa = producto('en_ruta', 'papa');
+    const url = `/api/viajes/${papa.viaje_id}`;
+    await request(app).post(`${url}/liquidar`).set(auth).send(liquidacion(papa)).expect(409);
+    await request(app).patch(`${url}/estado`).set(auth).send({ estado: 'llego' }).expect(200);
+    await request(app).post(`${url}/liquidar`).set(auth).send(liquidacion(papa)).expect(200);
+
+    const { body } = await request(app).get('/api/ofertas').expect(200);
+    const oferta = body.ofertas.find((o) => o.id === papa.id);
+    assert.equal(oferta.precio_kg, 2800);
+    assert.equal(oferta.precio_final, 1960);
+    assert.equal(oferta.imperfecto, true);
+
+    const compra = await request(app).post('/api/reservas').set(await ingresar(LAURA))
+      .send(pedido({ ...papa }, 2)).expect(201);
+    assert.equal(compra.body.reserva.total, 3920);
+  });
+
+  test('solo el dueño liquida, con porcentajes permitidos y productos del camión', async () => {
+    const mora = producto('llego', 'mora');
+    const url = `/api/viajes/${mora.viaje_id}/liquidar`;
+    await request(app).post(url).set(await ingresar(JOSE)).send(liquidacion(mora)).expect(403);
+    const auth = await ingresar(MARINA);
+    await request(app).post(url).set(auth).send(liquidacion(mora, { descuento_pct: 25 })).expect(400);
+    await request(app).post(url).set(auth).send(liquidacion(producto('en_ruta', 'papa'))).expect(400);
+  });
+
+  test('reiniciar datos solo existe en modo demostración', async () => {
+    await request(crearApp(db, { demo: false })).post('/api/demo/reiniciar').expect(404);
+    await request(crearApp(db, { demo: true })).post('/api/demo/reiniciar').expect(204);
+  });
+
+  test('un JSON roto responde 400 en español', async () => {
+    const r = await request(app).post('/api/auth/ingresar').set('Content-Type', 'application/json').send('{').expect(400);
+    assert.match(r.body.error, /No pudimos leer/);
+  });
+});

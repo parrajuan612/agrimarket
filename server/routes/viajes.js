@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { ErrorApi } from '../errores.js';
 import { requiereRol } from '../middleware/auth.js';
 import { buscarViaje, formaViaje, idDeRuta, viajePropio } from '../consultas.js';
-import { validar, esquemaFiltroViajes, esquemaViaje, esquemaEstadoViaje } from '../validacion.js';
+import { validar, esquemaFiltroViajes, esquemaViaje, esquemaEstadoViaje, esquemaLiquidar } from '../validacion.js';
 
 const SIGUIENTE = { en_preparacion: 'en_ruta', en_ruta: 'llego', llego: 'cerrado' };
 const sinTildes = (s) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
@@ -48,6 +48,19 @@ export default function rutasViajes(db) {
     if (SIGUIENTE[viaje.estado] !== estado) throw new ErrorApi(409, 'El viaje no puede pasar a ese estado');
     db.prepare('UPDATE viajes SET estado = ? WHERE id = ?').run(estado, viaje.id);
     res.json({ viaje: formaViaje(db, buscarViaje(db, viaje.id)) });
+  });
+
+  rutas.post('/:id/liquidar', requiereRol('productor'), (req, res) => {
+    const viaje = viajePropio(db, idDeRuta(req.params.id), req.usuario.id);
+    const { items } = validar(esquemaLiquidar, req.body);
+    if (viaje.estado !== 'llego') throw new ErrorApi(409, 'Solo puedes liquidar cuando el camión ya llegó');
+    const aplicar = db.prepare('UPDATE viaje_productos SET descuento_pct = ?, imperfecto = ? WHERE id = ? AND viaje_id = ?');
+    db.transaction(() => items.forEach((i) => {
+      if (aplicar.run(i.descuento_pct, i.imperfecto ? 1 : 0, i.viaje_producto_id, viaje.id).changes !== 1) {
+        throw new ErrorApi(400, 'Ese producto no va en este camión', { campo: 'items' });
+      }
+    }))();
+    res.json({ viaje: formaViaje(db, viaje) });
   });
 
   return rutas;

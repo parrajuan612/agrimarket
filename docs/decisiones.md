@@ -31,3 +31,14 @@
 - La semilla calcula "hoy/mañana" en hora de Colombia, aunque el servidor (Render) esté en UTC.
 - `viajes.punto_entrega` solo admite `norte` o `centro`, los puntos que ofrece el prototipo.
 - `npm run seed` borra y recarga todo; al arrancar el servidor solo se siembra si la base está vacía.
+
+## 2026-12-11 · Fase 3 (API)
+
+- `solicitar-codigo` responde `registrado: true/false` para que el ingreso pueda avisar "no encontramos una cuenta".
+- Un código admite 5 intentos fallidos.
+- Los kilos se aceptan en pasos de 0,5 (en viajes y reservas) y la llegada de un viaje nuevo debe ser futura.
+- El estado del viaje avanza en orden estricto. Para el botón "Ya llegué" (H3) en un viaje en preparación, la pantalla hará los dos cambios seguidos.
+- Los pedidos solo avanzan: `activa` → `separada` → `entregada` (también `activa` → `entregada`).
+- Ofertas solo muestra camiones en estado `llego`.
+- El teléfono del productor no sale en el catálogo público; solo en las reservas propias.
+- La prueba de reservas simultáneas pasa porque SQLite atiende las transacciones de una en una; la condición `kg_disponible >= ?` y el `CHECK` quedan como respaldo.
