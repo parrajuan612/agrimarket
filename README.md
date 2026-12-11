@@ -15,7 +15,10 @@ Requiere Node.js 20 o superior.
 ```bash
 npm install
 npm start        # http://localhost:3000
+npm run seed     # borra los datos y recarga los de demostración
 ```
+
+La base SQLite se crea en `data/agrimarket.db`; si está vacía, el servidor carga los datos de demostración al arrancar. Ver el [modelo de datos](docs/modelo-datos.md).
 
 ## Usuarios de demostración
 

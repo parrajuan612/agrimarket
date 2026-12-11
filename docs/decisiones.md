@@ -23,3 +23,11 @@
 
 - Se agrega `GET /api/salud` (no está en la tabla del SDD §8) como verificación de estado para Render.
 - `render.yaml` se crea desde ya para hacer el despliegue temprano (SDD §12.1).
+
+## 2026-12-11 · Fase 2 (datos)
+
+- `better-sqlite3` se queda en la versión 12: la 13 exige Node 22 y el proyecto usa Node 20.
+- Las fechas `creado_en` usan ISO 8601 con zona (`...Z`) en lugar de `datetime('now')`, para que el navegador no las lea como hora local.
+- La semilla calcula "hoy/mañana" en hora de Colombia, aunque el servidor (Render) esté en UTC.
+- `viajes.punto_entrega` solo admite `norte` o `centro`, los puntos que ofrece el prototipo.
+- `npm run seed` borra y recarga todo; al arrancar el servidor solo se siembra si la base está vacía.
