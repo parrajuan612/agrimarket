@@ -64,6 +64,7 @@
     <!-- Código (oculto hasta pedirlo) -->
     <form id="form-otp" class="pila oculto" novalidate data-component="FormularioOTP">
       <p id="otp-mensaje" aria-live="polite"></p>
+      <p class="aviso aviso--info" data-component="AvisoDemo"><svg class="icono" aria-hidden="true"><use href="assets/icons.svg#i-info"/></svg><span>Modo demo: tu código es <strong>1234</strong></span></p>
       <div class="campo" id="campo-otp">
         <p class="campo__label" id="otp-etiqueta">Código de 4 números</p>
         <div class="otp" role="group" aria-labelledby="otp-etiqueta" data-component="CasillasOTP">
@@ -74,6 +75,7 @@
         </div>
       </div>
       <button type="submit" class="btn btn--primario btn--bloque">Entrar</button>
+      <button type="button" class="btn btn--texto" id="reenviar" data-component="ContadorReenvio">Reenviar código</button>
       <button type="button" class="btn btn--texto" id="cambiar-numero">Usar otros datos</button>
     </form>
 

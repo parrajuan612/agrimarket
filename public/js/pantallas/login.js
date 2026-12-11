@@ -40,6 +40,28 @@ const inputCelular = $('celular');
 inputCelular.addEventListener('input', () => { inputCelular.value = soloDigitos(inputCelular.value).slice(0, 10); });
 validarEnLinea(campoCelular, errorCelular);
 
+/* ---- H4: reenviar el código tras 30 segundos ---------------------------- */
+const reenviar = $('reenviar');
+let reloj = null;
+function iniciarContador(segundos = 30) {
+  clearInterval(reloj);
+  let quedan = segundos;
+  const pintar = () => {
+    reenviar.disabled = quedan > 0;
+    reenviar.textContent = quedan > 0 ? `Reenviar código (${quedan} s)` : 'Reenviar código';
+  };
+  pintar();
+  reloj = setInterval(() => { quedan -= 1; pintar(); if (quedan <= 0) clearInterval(reloj); }, 1000);
+}
+reenviar.addEventListener('click', async () => {
+  reenviar.disabled = true;
+  try {
+    await solicitarCodigo(destino);
+    toast('Te enviamos un código nuevo', 'info');
+    iniciarContador();
+  } catch (e) { toast(e.message, 'error'); reenviar.disabled = false; }
+});
+
 /* ---- Pedir el código (celular o correo) --------------------------------- */
 let destino = null;
 async function pedirCodigo({ valor, campo, input, formulario, mensaje, noExiste }) {
@@ -50,7 +72,8 @@ async function pedirCodigo({ valor, campo, input, formulario, mensaje, noExiste 
     if (!registrado) { ponerError(campo, noExiste); input.focus(); return; }
   } catch (e) { ponerError(campo, e.message); input.focus(); return; } finally { boton.disabled = false; }
   destino = valor;
-  $('otp-mensaje').innerHTML = `${mensaje} <span class="texto-suave">(Modo demo: tu código es 1234)</span>`;
+  $('otp-mensaje').innerHTML = mensaje;
+  iniciarContador();
   $('panel-celular').classList.add('oculto');
   $('panel-correo').classList.add('oculto');
   $('form-otp').classList.remove('oculto');
@@ -62,7 +85,7 @@ $('form-celular').addEventListener('submit', (e) => {
   if (!validar(campoCelular, errorCelular)) return inputCelular.focus();
   const n = inputCelular.value;
   pedirCodigo({ valor: n, campo: campoCelular, input: inputCelular, formulario: e.currentTarget,
-    mensaje: `Enviamos un código al <strong>+57 ${esc(n.slice(0, 3))} ${esc(n.slice(3, 6))} ${esc(n.slice(6))}</strong>.`,
+    mensaje: `Te enviamos un código por SMS al <strong>${esc(n.slice(0, 3))} *** ${esc(n.slice(6))}</strong>`,
     noExiste: 'No encontramos una cuenta con este celular. Usa el enlace “Regístrate” para crearla.' });
 });
 
@@ -118,7 +141,7 @@ $('form-correo').addEventListener('submit', (e) => {
   if (!validar(campoCorreo, errorCorreo)) return $('correo').focus();
   const correo = $('correo').value.trim().toLowerCase();
   pedirCodigo({ valor: correo, campo: campoCorreo, input: $('correo'), formulario: e.currentTarget,
-    mensaje: `Enviamos un código a <strong>${esc(correo)}</strong>.`, noExiste: 'No encontramos una cuenta con este correo' });
+    mensaje: `Te enviamos un código al correo <strong>${esc(correo.replace(/^(.{2})[^@]*/, '$1***'))}</strong>`, noExiste: 'No encontramos una cuenta con este correo' });
 });
 
 /* ---- Acceso rápido de demostración -------------------------------------- */

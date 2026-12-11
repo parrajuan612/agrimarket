@@ -15,3 +15,19 @@ test('H3 · en Liquidar se marca la llegada sin salir de la pantalla', async ({ 
   await expect(page.getByRole('button', { name: 'Activar liquidación' })).toBeVisible();
   expect(page.url()).toContain('liquidar');
 });
+
+test('H4 · código por SMS con número oculto, aviso de demo y reenvío a los 30 s', async ({ page }) => {
+  await page.clock.install();
+  await page.goto('/login.html');
+  await page.fill('#celular', JOSE);
+  await page.click('#form-celular [type=submit]');
+  await expect(page.getByText('Te enviamos un código por SMS al 310 *** 0101')).toBeVisible();
+  await expect(page.getByText('Modo demo: tu código es 1234')).toBeVisible();
+  const reenviar = page.locator('#reenviar');
+  await expect(reenviar).toBeDisabled();
+  await page.clock.runFor(31_000);
+  await expect(reenviar).toBeEnabled();
+  await reenviar.click();
+  await expect(page.getByText('Te enviamos un código nuevo')).toBeVisible();
+  await expect(reenviar).toBeDisabled();
+});
