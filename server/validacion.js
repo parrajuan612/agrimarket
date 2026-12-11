@@ -55,3 +55,19 @@ export const esquemaViaje = z.object({
     .refine(sinRepetidos('producto'), 'Hay un producto repetido'),
 });
 export const esquemaEstadoViaje = z.object({ estado: z.enum(ESTADOS_VIAJE, { error: 'Ese estado no existe' }) });
+
+const idPositivo = z.number({ error: 'Falta el producto' }).int().positive();
+
+export const esquemaReserva = z.object({
+  viaje_id: z.number({ error: 'Falta el camión' }).int().positive(),
+  items: z.array(z.object({ viaje_producto_id: idPositivo, kg: kilos }), { error: 'Tu carrito está vacío' })
+    .min(1, 'Tu carrito está vacío').max(20)
+    .refine(sinRepetidos('viaje_producto_id'), 'Hay un producto repetido'),
+  metodo_pago: z.enum(['contra_entrega', 'transferencia'], { error: 'Elige cómo vas a pagar' }),
+  entrega: z.object({
+    tipo: z.enum(['punto', 'domicilio'], { error: 'Elige dónde recoges tu pedido' }),
+    punto: punto.optional(),
+  }, { error: 'Elige dónde recoges tu pedido' })
+    .refine((e) => e.tipo === 'domicilio' || e.punto, { message: 'Elige el punto de encuentro', path: ['punto'] }),
+});
+export const esquemaEstadoPedido = z.object({ estado: z.enum(['separada', 'entregada'], { error: 'Ese estado no existe' }) });

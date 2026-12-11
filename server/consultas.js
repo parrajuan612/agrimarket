@@ -39,3 +39,23 @@ export function viajePropio(db, id, productorId) {
   if (v.productor_id !== productorId) throw new ErrorApi(403, 'Ese viaje no es tuyo');
   return v;
 }
+
+const itemsDeReserva = (db, reservaId) => db.prepare(`SELECT i.viaje_producto_id, i.kg, i.precio_kg_aplicado, i.subtotal,
+    p.producto, p.precio_kg AS precio_kg_original
+  FROM reserva_items i JOIN viaje_productos p ON p.id = i.viaje_producto_id WHERE i.reserva_id = ? ORDER BY i.id`)
+  .all(reservaId).map((i) => ({ ...i, nombre: PRODUCTOS[i.producto].nombre }));
+
+export const formaReserva = (db, r) => ({
+  id: r.id, codigo: r.codigo, viaje_id: r.viaje_id, estado: r.estado, metodo_pago: r.metodo_pago,
+  entrega: { tipo: r.entrega_tipo, punto: r.punto, costo: r.costo_entrega }, total: r.total, creado_en: r.creado_en,
+  items: itemsDeReserva(db, r.id),
+});
+
+/** Reserva como la ve su comprador: incluye el camión y el contacto del productor. */
+export function formaReservaConsumidor(db, r) {
+  const viaje = db.prepare(`SELECT v.id, v.estado, v.origen, v.fecha_llegada, v.punto_entrega,
+      u.nombre, u.finca, u.municipio, u.celular
+    FROM viajes v JOIN usuarios u ON u.id = v.productor_id WHERE v.id = ?`).get(r.viaje_id);
+  const { nombre, finca, municipio, celular, ...datos } = viaje;
+  return { ...formaReserva(db, r), viaje: { ...datos, productor: { nombre, finca, municipio, celular } } };
+}
