@@ -1,5 +1,7 @@
 import express from 'express';
 import { fileURLToPath } from 'node:url';
+import { ErrorApi, manejarErrores } from './errores.js';
+import rutasAuth from './routes/auth.js';
 
 const PUBLICO = fileURLToPath(new URL('../public', import.meta.url));
 
@@ -11,8 +13,10 @@ export function crearApp(db) {
   app.use(express.json({ limit: '20kb' }));
 
   app.get('/api/salud', (req, res) => res.json({ ok: true }));
-  app.use('/api', (req, res) => res.status(404).json({ error: 'Esa ruta no existe' }));
+  app.use('/api/auth', rutasAuth(db));
+  app.use('/api', (req, res, next) => next(new ErrorApi(404, 'Esa ruta no existe')));
 
   app.use(express.static(PUBLICO, { extensions: ['html'] }));
+  app.use(manejarErrores);
   return app;
 }
