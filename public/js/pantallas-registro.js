@@ -10,7 +10,7 @@ export const GRUPOS = [
 
 /* [id, grupo, ruta, título, descripción, requisitos] */
 const FILAS = [
-  ['P00', 'acceso', 'index.html', 'Hub del prototipo', 'Índice de todas las pantallas', ''],
+  ['P00', 'acceso', 'index.html', 'Índice de pantallas', 'Acceso a todas las pantallas', ''],
   ['P01', 'acceso', 'bienvenida.html', 'Bienvenida', 'Propuesta de valor y accesos rápidos', ''],
   ['P02', 'acceso', 'login.html', 'Iniciar sesión', 'Celular + código, o correo', 'RF01'],
   ['P03', 'acceso', 'registro.html', 'Crear cuenta', 'Registro en 3 pasos con rol', 'RF01'],
@@ -21,7 +21,7 @@ const FILAS = [
   ['C05', 'consumidor', 'consumidor/checkout.html', 'Checkout', 'Entrega, pago y resumen', 'RF04'],
   ['C06', 'consumidor', 'consumidor/confirmacion.html', 'Confirmación', 'Comprobante con código QR', 'RF04 · HU02'],
   ['C07', 'consumidor', 'consumidor/ofertas.html', 'Ofertas', 'Productos imperfectos con descuento', 'RF05 · HU03'],
-  ['C08', 'consumidor', 'consumidor/reservas.html', 'Mis reservas', 'Activas, historial y seguimiento', 'Gestión'],
+  ['C08', 'consumidor', 'consumidor/reservas.html', 'Mis reservas', 'En la barra inferior: activas, historial y cancelar', 'Gestión'],
   ['R01', 'productor', 'productor/panel.html', 'Panel principal', 'Cuánto llevas vendido y 4 acciones', 'RNF01'],
   ['R02', 'productor', 'productor/nuevo-viaje.html', 'Registrar viaje', 'Asistente de 3 pasos', 'RF02 · HU01'],
   ['R03', 'productor', 'productor/mis-viajes.html', 'Mis viajes', 'Inventario y pedidos por separar', 'RF02 · RF04'],
@@ -31,6 +31,7 @@ const FILAS = [
   ['D02', 'diseno', 'diseno/user-flow.html', 'User Flow', 'Flujo de consumidor y productor', ''],
   ['D03', 'diseno', 'diseno/journey-map.html', 'Customer Journey Map', 'Dos mapas con emociones', ''],
   ['D04', 'diseno', 'diseno/mapa-sitio.html', 'Mapa del sitio', 'Arquitectura de la información', ''],
+  ['D05', 'diseno', 'diseno/arquitectura.html', 'Arquitectura', 'Capas, modelo de datos y API', 'RNF04 · RNF05'],
 ];
 
 export const PANTALLAS = FILAS.map(([id, grupo, ruta, titulo, desc, req]) => ({ id, grupo, ruta, titulo, desc, req, href: urlPagina(ruta) }));

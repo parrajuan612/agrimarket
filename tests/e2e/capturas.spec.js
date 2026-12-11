@@ -16,7 +16,7 @@ const PANTALLAS = [
   ['C07', 'consumidor/ofertas.html'], ['C08', 'consumidor/reservas.html'],
   ['R01', 'productor/panel.html'], ['R02', 'productor/nuevo-viaje.html'], ['R03', 'productor/mis-viajes.html'],
   ['R04', 'productor/liquidar.html'], ['R05', 'productor/reportes.html'],
-  ['D01', 'diseno/guia-estilos.html'], ['D02', 'diseno/user-flow.html'], ['D03', 'diseno/journey-map.html'], ['D04', 'diseno/mapa-sitio.html'],
+  ['D01', 'diseno/guia-estilos.html'], ['D02', 'diseno/user-flow.html'], ['D03', 'diseno/journey-map.html'], ['D04', 'diseno/mapa-sitio.html'], ['D05', 'diseno/arquitectura.html'],
   ['P02-codigo', 'login.html', pedirCodigo],
   ['R02-precio', 'productor/nuevo-viaje.html', pasoPrecio],
 ];

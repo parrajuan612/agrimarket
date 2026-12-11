@@ -325,3 +325,8 @@ a.nodo-mapa:hover { border-color: var(--color-primario-700); background: var(--c
 /* Ajustes tras revisión a 768 px */
 #t-prods { margin-top: var(--esp-5); }
 #que-significa { margin-inline-start: calc(-1 * var(--esp-3)); }
+
+/* D05: tablas compactas para que quepan en el celular */
+@media (max-width: 767px) {
+  [data-pantalla="D05"] .tabla :is(th, td) { padding-inline: var(--esp-2); overflow-wrap: anywhere; }
+}

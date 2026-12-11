@@ -1,6 +1,6 @@
 import '../ui.js';
 import { icono, insignia, barraProgreso, tarjetaViaje, tarjetaProducto, stepperCantidad, initStepper, estadoVacio,
-  pasosProgreso, codigoQR, graficoBarras, graficoDona, navInferior, encabezado, toast, modal, lineaTiempo } from '../componentes.js';
+  pasosProgreso, codigoQR, graficoBarras, graficoDona, navInferior, encabezado, toast, modal, lineaTiempo, esqueleto } from '../componentes.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -148,7 +148,7 @@ $('demo-fb').innerHTML = `
   <div class="guia__demo">${codigoQR('AGM-2026-0001')}
     <div style="flex:1;min-width:var(--ancho-demo-col-lg)" class="pila">${graficoBarras([{ etiqueta: 'Papa', valor: 120 }, { etiqueta: 'Tomate', valor: 90 }, { etiqueta: 'Cebolla', valor: 70 }], { titulo: 'Ventas por producto (kg)' })}</div></div>
   <div style="max-width:var(--ancho-demo-dona)">${graficoDona([{ etiqueta: 'Preventa', valor: 320 }, { etiqueta: 'Liquidación', valor: 110 }, { etiqueta: 'Sin vender', valor: 70 }], { titulo: 'Destino de la carga (kg)' })}</div>`;
-const mensajes = { exito: '¡Tu viaje ya está publicado!', error: 'Solo quedan 12 kg de tomate en este camión', info: 'Tu camión sale en 30 minutos' };
+const mensajes = { exito: '¡Tu viaje fue publicado!', error: 'Solo quedan 12 kg de tomate en este camión', info: 'Tu camión sale en 30 minutos' };
 document.querySelectorAll('[data-toast]').forEach((b) => b.addEventListener('click', () => toast(mensajes[b.dataset.toast], b.dataset.toast)));
 $('abrir-modal').addEventListener('click', async () => {
   const ok = await modal({ titulo: '¿Activar la liquidación?', texto: '<p>Se aplicará 30% de descuento a 4 productos. Los compradores lo verán de inmediato.</p>', confirmar: 'Sí, activar', acento: true });
@@ -167,3 +167,15 @@ const PRINCIPIOS = [
   ['usuario', 'Lenguaje del usuario', '“Kilos”, “camión” y “separar pedido”; sin tecnicismos.'],
 ];
 $('demo-a11y').innerHTML = PRINCIPIOS.map(([ic, t, d]) => `<li>${icono(ic)}<div><strong>${t}</strong><br><span class="texto-suave">${d}</span></div></li>`).join('');
+
+/* ---- 13. Componentes nuevos de la versión 2 ----------------------------- */
+$('demo-v2').innerHTML = `
+  <h3>Aviso “Modo demo”</h3>
+  <p class="aviso aviso--info" data-component="AvisoDemo">${icono('info')}<span>Modo demo: tu código es <strong>1234</strong></span></p>
+  <h3>Contador de reenvío de código</h3>
+  <div class="guia__demo"><button type="button" class="btn btn--texto" disabled data-component="ContadorReenvio">Reenviar código (30 s)</button><button type="button" class="btn btn--texto">Reenviar código</button></div>
+  <h3>Estado cargando (esqueleto)</h3>
+  ${esqueleto(2)}
+  <h3>Estado de error con “Reintentar”</h3>
+  <div class="aviso aviso--alerta" data-component="ErrorCarga">${icono('alerta')}<span>No hay conexión con el servidor. Revisa tu internet.</span></div>
+  <div><button type="button" class="btn btn--secundario">Reintentar</button></div>`;

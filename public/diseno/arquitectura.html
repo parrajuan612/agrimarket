@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arquitectura · AgriMarket</title>
+  <meta name="description" content="Arquitectura, modelo de datos y API del MVP de AgriMarket.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/componentes.css">
+  <link rel="stylesheet" href="../css/pantallas.css">
+  <link rel="stylesheet" href="../css/wireframe.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%232E7D32%27 stroke-width=%272.5%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M5 19c0-8 5-14 15-14 0 10-6 15-14 15%27/%3E%3Cpath d=%27M5 19c2-5 6-8 10-10%27/%3E%3C/svg%3E">
+</head>
+<body data-rol="publico" data-pantalla="D05">
+  <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+
+  <header class="encabezado" data-component="Encabezado">
+    <a aria-label="Volver al índice" class="encabezado__btn" href="../index.html"><svg class="icono" aria-hidden="true"><use href="../assets/icons.svg#i-atras"/></svg></a>
+    <p class="encabezado__titulo" role="presentation">Arquitectura</p>
+  </header>
+
+  <main id="contenido" class="contenedor pagina">
+    <h1>Arquitectura del MVP</h1>
+    <section class="seccion" aria-labelledby="t-capas"><h2 id="t-capas">Capas</h2><ol class="pila pila--sm" style="list-style:none;padding:0;margin:0" aria-label="Capas de la aplicación"><li class="tarjeta"><h3>Navegador (public/)</h3><p class="texto-suave">HTML + CSS + módulos de JavaScript con el UI Kit. Guarda solo el token y el carrito.</p></li><li class="texto-centro texto-suave">↓ fetch con JSON y <code>Authorization: Bearer</code> ↑</li><li class="tarjeta"><h3>API REST (server/, Express)</h3><p class="texto-suave">Rutas <code>/api/*</code>, sesión y rol, validación de entradas con zod. Sirve también las páginas (mismo origen, sin CORS).</p></li><li class="texto-centro texto-suave">↓ consultas parametrizadas y transacciones (better-sqlite3) ↑</li><li class="tarjeta"><h3>Base de datos SQLite</h3><p class="texto-suave">Archivo <code>data/agrimarket.db</code> con 7 tablas.</p></li></ol></section>
+    <section class="seccion" aria-labelledby="t-datos"><h2 id="t-datos">Modelo de datos</h2><div class="tarjeta"><div class="tabla-scroll" tabindex="0" role="region" aria-label="Modelo de datos"><table class="tabla"><caption class="solo-lectores">Modelo de datos</caption><thead><tr><th scope="col">Tabla</th><th scope="col">Campos principales</th><th scope="col">Relación</th></tr></thead><tbody><tr><th scope="row">usuarios</th><td>rol, nombre, celular, correo, municipio, finca, verificado</td><td>—</td></tr><tr><th scope="row">codigos_verificacion</th><td>destino, código, vence, intentos</td><td>—</td></tr><tr><th scope="row">sesiones</th><td>token, vence</td><td>usuario</td></tr><tr><th scope="row">viajes</th><td>origen, punto de entrega, llegada, estado</td><td>productor (usuario)</td></tr><tr><th scope="row">viaje_productos</th><td>producto, kg totales, kg disponibles, precio, descuento, imperfecto</td><td>viaje</td></tr><tr><th scope="row">reservas</th><td>código, estado, pago, entrega, total</td><td>comprador y viaje</td></tr><tr><th scope="row">reserva_items</th><td>kg, precio aplicado, subtotal</td><td>reserva y producto del viaje</td></tr></tbody></table></div></div></section>
+    <section class="seccion" aria-labelledby="t-api"><h2 id="t-api">API REST</h2><div class="tarjeta"><div class="tabla-scroll" tabindex="0" role="region" aria-label="Rutas de la API"><table class="tabla"><caption class="solo-lectores">Rutas de la API</caption><thead><tr><th scope="col">Grupo</th><th scope="col">Rutas</th><th scope="col">Quién</th></tr></thead><tbody><tr><th scope="row">Autenticación</th><td>solicitar-codigo, registro, ingresar, salir, yo</td><td>todos</td></tr><tr><th scope="row">Viajes</th><td>GET /viajes, GET /viajes/:id</td><td>público</td></tr><tr><th scope="row">Viajes del productor</th><td>POST /viajes, PATCH estado, POST liquidar</td><td>productor dueño</td></tr><tr><th scope="row">Reservas</th><td>POST /reservas, GET mias, PATCH cancelar</td><td>comprador</td></tr><tr><th scope="row">Pedidos</th><td>GET /productor/viajes, PATCH estado del pedido</td><td>productor</td></tr><tr><th scope="row">Ofertas</th><td>GET /ofertas</td><td>público</td></tr></tbody></table></div></div></section>
+    <section class="seccion" aria-labelledby="t-regla"><h2 id="t-regla">Reserva sin sobreventa (RNF04)</h2>
+      <p>Cada reserva ocurre en una transacción: se verifica cada producto y se descuentan los kilos solo si alcanzan. Si uno falla, no se guarda nada y el comprador ve cuántos kilos quedan.</p></section>
+  </main>
+
+  <footer class="pie-version">AgriMarket · MVP v2</footer>
+  <script type="module" src="../js/ui.js"></script>
+</body>
+</html>
