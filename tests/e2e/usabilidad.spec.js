@@ -60,3 +60,13 @@ test('H5 · el precio viene prellenado, se puede cambiar y lo dice la ayuda', as
   await page.fill('#pr-papa', '3100');
   await expect(page.locator('#pr-papa')).toHaveValue('3.100');
 });
+
+test('H6 · el carrito explica que hay una reserva por camión', async ({ page }) => {
+  await ingresar(page, LAURA);
+  await page.goto('/consumidor/viaje-detalle.html?id=1');
+  await page.fill('#st-papa', '2');
+  await page.locator('#st-papa').blur();
+  await page.click('[data-agregar="papa"]');
+  await page.goto('/consumidor/carrito.html');
+  await expect(page.getByText('Harás una reserva por cada camión; pagas a cada productor al recibir')).toBeVisible();
+});

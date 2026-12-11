@@ -33,7 +33,7 @@ function pintar() {
       <p class="fila fila--entre"><span>Subtotal</span><span data-subtotal>${cop(d.subtotal + d.ahorro)}</span></p>
       <p class="fila fila--entre texto-oferta ${d.ahorro ? '' : 'oculto'}" data-fila-ahorro><span class="fila">${icono('oferta', { clase: 'icono--sm' })}Ahorro por ofertas</span><strong class="resumen__ahorro" data-ahorro>- ${cop(d.ahorro)}</strong></p>
       <p class="fila fila--entre texto-lg"><strong>Total</strong><strong data-total>${cop(d.subtotal)}</strong></p>
-      ${d.grupos.length > 1 ? `<p class="texto-xs texto-suave">Se genera una reserva por cada camión (${d.grupos.length} en total).</p>` : ''}
+      <p class="aviso aviso--info">${icono('info')}<span>Harás una reserva por cada camión; pagas a cada productor al recibir</span></p>
       <a class="btn btn--primario btn--bloque" href="${urlPagina('consumidor/checkout.html')}">Continuar</a>
     </section>`;
   cont.querySelectorAll('.item-carrito').forEach((li) => {
