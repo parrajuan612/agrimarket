@@ -20,7 +20,7 @@ function seccionViaje(v) {
     <div class="fila fila--entre fila--envolver"><h2 id="v-${v.id}">Viaje · ${formatoLlegada(v.llegada)}</h2>${insigniaEstado(v.estado)}</div>
     <p class="fila">${icono('ubicacion')}<span>Sales de ${esc(v.origen)} · ${esc(punto.nombre)}</span></p>
     ${barraProgreso(Math.round(t.vendidos), t.totales)}
-    <div class="tabla-scroll"><table class="tabla"><caption>Inventario por producto</caption>
+    <div class="tabla-scroll" tabindex="0" role="region" aria-label="Inventario por producto"><table class="tabla"><caption>Inventario por producto</caption>
       <thead><tr><th scope="col">Producto</th><th scope="col" class="num">Vendido</th><th scope="col" class="num">Disponible</th></tr></thead>
       <tbody>${v.productos.map((p) => `<tr><th scope="row">${esc(p.nombre)}${p.descuento ? ` <span class="insignia insignia--oferta">-${p.descuento.pct}%</span>` : ''}</th><td class="num">${kg(p.vendido)}</td><td class="num">${kg(disponible(p))}</td></tr>`).join('')}</tbody></table></div>
     <h3>Pedidos para separar <span class="chip" data-por-separar="${v.id}">${porSeparar} por separar</span></h3>
@@ -41,7 +41,7 @@ function pintar() {
       ${activos.length ? activos.map(seccionViaje).join('') : `<div class="tarjeta">${estadoVacio({ icono: 'camion', titulo: 'No tienes un viaje activo', texto: 'Publica la carga de tu próximo camión.', accion: { texto: 'Publicar mi viaje', href: urlPagina('productor/nuevo-viaje.html') } })}</div>`}
     </section>
     <section class="pila" aria-labelledby="t-ant"><h2 id="t-ant">Anteriores</h2>
-      ${hist.length ? `<div class="tarjeta"><div class="tabla-scroll"><table class="tabla"><caption class="solo-lectores">Viajes anteriores</caption>
+      ${hist.length ? `<div class="tarjeta"><div class="tabla-scroll" tabindex="0" role="region" aria-label="Viajes anteriores"><table class="tabla"><caption class="solo-lectores">Viajes anteriores</caption>
         <thead><tr><th scope="col">Fecha</th><th scope="col" class="num">Kilos</th><th scope="col" class="num">Ingresos</th></tr></thead>
         <tbody>${hist.map((h) => `<tr><th scope="row">${formatoFecha(h.fecha)}</th><td class="num">${h.vendidos} de ${h.totales}</td><td class="num">${cop(h.ingresos)}</td></tr>`).join('')}</tbody></table></div></div>`
         : '<p class="texto-suave">Todavía no tienes viajes anteriores.</p>'}

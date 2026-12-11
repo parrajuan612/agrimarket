@@ -205,7 +205,7 @@ export function graficoBarras(datos, { titulo = 'Gráfico de barras', unidad = '
   return `<figure class="grafico" data-component="GraficoBarras">
     <svg class="grafico__svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(titulo)}"><line class="grafico__eje" x1="${izq}" y1="${base}" x2="${W - izq}" y2="${base}"/>${barras}</svg>
     <details class="tabla-detalle" open><summary>Ver como tabla</summary>
-      <div class="tabla-scroll"><table class="tabla"><caption>${esc(titulo)}</caption><thead><tr><th scope="col">Producto</th><th scope="col" class="num">${esc(unidad)}</th></tr></thead>
+      <div class="tabla-scroll" tabindex="0" role="region" aria-label="${esc(titulo)}"><table class="tabla"><caption>${esc(titulo)}</caption><thead><tr><th scope="col">Producto</th><th scope="col" class="num">${esc(unidad)}</th></tr></thead>
       <tbody>${datos.map((d) => `<tr><th scope="row">${esc(d.etiqueta)}</th><td class="num">${d.valor}</td></tr>`).join('')}</tbody></table></div></details></figure>`;
 }
 
@@ -222,7 +222,7 @@ export function graficoDona(segmentos, { titulo = 'Gráfico de dona', unidad = '
     <svg class="grafico__svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="${esc(titulo)}">${arcos}<text class="grafico__dona-total" x="100" y="108">${total}</text></svg>
     <ul class="leyenda">${segmentos.map((s, i) => `<li class="leyenda__item"><span class="leyenda__muestra leyenda__muestra--${i + 1}"></span>${esc(s.etiqueta)}: ${s.valor} ${esc(unidad)} (${Math.round((s.valor / total) * 100)}%)</li>`).join('')}</ul>
     <details class="tabla-detalle"><summary>Ver como tabla</summary>
-      <div class="tabla-scroll"><table class="tabla"><caption>${esc(titulo)}</caption><thead><tr><th scope="col">Categoría</th><th scope="col" class="num">${esc(unidad)}</th><th scope="col" class="num">%</th></tr></thead>
+      <div class="tabla-scroll" tabindex="0" role="region" aria-label="${esc(titulo)}"><table class="tabla"><caption>${esc(titulo)}</caption><thead><tr><th scope="col">Categoría</th><th scope="col" class="num">${esc(unidad)}</th><th scope="col" class="num">%</th></tr></thead>
       <tbody>${segmentos.map((s) => `<tr><th scope="row">${esc(s.etiqueta)}</th><td class="num">${s.valor}</td><td class="num">${Math.round((s.valor / total) * 100)}%</td></tr>`).join('')}</tbody></table></div></details></figure>`;
 }
 

@@ -22,7 +22,7 @@ if (!reservas.length) {
       <div class="fila fila--entre fila--envolver"><h2 id="r-${r.codigo}">Camión de ${esc(p.nombre)}</h2>${insigniaReserva(r.estado)}</div>
       ${codigoQR(r.codigo, r.qr)}
       <p class="texto-xs texto-suave texto-centro">Muestra este código al recoger tu pedido.</p>
-      <div class="tabla-scroll"><table class="tabla"><caption class="solo-lectores">Productos de la reserva ${esc(r.codigo)}</caption>
+      <div class="tabla-scroll" tabindex="0" role="region" aria-label="Productos de la reserva"><table class="tabla"><caption class="solo-lectores">Productos de la reserva ${esc(r.codigo)}</caption>
         <thead><tr><th scope="col">Producto</th><th scope="col" class="num">Kilos</th><th scope="col" class="num">Precio/kg</th><th scope="col" class="num">Total</th></tr></thead>
         <tbody>${r.items.map((i) => `<tr><th scope="row">${esc(i.nombre)}</th><td class="num">${kg(i.kg)}</td><td class="num">${cop(i.precioUnit)}</td><td class="num">${cop(i.kg * i.precioUnit)}</td></tr>`).join('')}
         ${r.entrega.costo ? `<tr><th scope="row">Domicilio</th><td></td><td></td><td class="num">${cop(r.entrega.costo)}</td></tr>` : ''}</tbody>

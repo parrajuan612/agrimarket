@@ -131,7 +131,7 @@
 .tarjeta-viaje__avisos { display: flex; flex-wrap: wrap; gap: var(--esp-2); }
 .tarjeta-viaje--pocos { border-color: var(--color-alerta); }
 .tarjeta-viaje--ofertas { border-color: var(--color-acento-700); }
-.tarjeta-viaje--agotado { opacity: .75; }
+.tarjeta-viaje--agotado { background: var(--color-fondo); }
 
 .chip {
   display: inline-flex; align-items: center; gap: var(--esp-1); min-height: var(--esp-6); padding: var(--esp-1) var(--esp-3);

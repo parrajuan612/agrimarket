@@ -34,7 +34,7 @@ const r = {
       <section class="tarjeta" aria-labelledby="t-dona" data-component="Grafico"><h2 id="t-dona">¿Qué pasó con tu carga?</h2>${graficoDona([{ etiqueta: 'Preventa', valor: r.dona.preventa }, { etiqueta: 'Liquidación', valor: r.dona.liquidacion }, { etiqueta: 'Sin vender', valor: r.dona.sinVender }], { titulo: 'Destino de la carga', unidad: 'kg' })}</section>
     </div>
     <section class="tarjeta" aria-labelledby="t-tabla" data-component="TablaViajes"><h2 id="t-tabla">Últimos ${r.filas.length} viajes</h2>
-      <div class="tabla-scroll"><table class="tabla"><caption class="solo-lectores">Últimos viajes con kilos e ingresos</caption>
+      <div class="tabla-scroll" tabindex="0" role="region" aria-label="Últimos viajes"><table class="tabla"><caption class="solo-lectores">Últimos viajes con kilos e ingresos</caption>
         <thead><tr><th scope="col">Fecha</th><th scope="col">Estado</th><th scope="col" class="num">Total</th><th scope="col" class="num">Preventa</th><th scope="col" class="num">Liquidación</th><th scope="col" class="num">Sin vender</th><th scope="col" class="num">Ingresos</th></tr></thead>
         <tbody>${r.filas.map((f) => `<tr><th scope="row">${formatoFecha(f.fecha)}</th><td>${esc(f.estado)}</td><td class="num">${kg(f.kgTotal)}</td><td class="num">${kg(f.kgPreventa)}</td><td class="num">${kg(f.kgLiquidacion)}</td><td class="num">${kg(f.kgSinVender)}</td><td class="num">${cop(f.ingresos)}</td></tr>`).join('')}</tbody></table></div></section>`;
 }

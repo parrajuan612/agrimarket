@@ -6,7 +6,7 @@ Proyecto de Análisis y Diseño de Sistemas · Universidad Iberoamericana · Doc
 
 ## Estado
 
-MVP funcional (Sprint 3): el frontend consume una API REST y los datos se guardan en SQLite, así que lo que publica un productor lo ve cualquier comprador desde otro dispositivo. Pendiente: mejoras de usabilidad H1–H8, artefactos UX y despliegue ([plan](docs/SDD.md)).
+MVP funcional (Sprint 3): el frontend consume una API REST, los datos se guardan en SQLite y están aplicadas las mejoras de usabilidad H1–H8 ([cambios](CHANGELOG.md)). Pendiente: publicarlo en Render y hacer las pruebas de usabilidad.
 
 ## Cómo ejecutarlo
 
@@ -24,7 +24,7 @@ La base SQLite se crea en `data/agrimarket.db`; si está vacía, el servidor car
 
 ```bash
 npm test         # pruebas de la API (base en memoria)
-npm run e2e      # recorridos en el navegador (requiere Google Chrome)
+npm run e2e      # recorridos, accesibilidad (axe) y ancho de pantalla (requiere Google Chrome)
 npm run capturas # pantallas a 390 y 1440 px en capturas/v2/
 ```
 

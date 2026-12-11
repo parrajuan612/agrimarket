@@ -62,3 +62,10 @@
 - H3: el botón "Ya llegué" pide confirmación (como en Mis viajes), porque la llegada no se puede deshacer.
 - H4: por correo se muestra el mismo aviso con la dirección parcialmente oculta.
 - H7: el perfil es un botón en el encabezado que abre nombre, ubicación y "Cerrar sesión"; las opciones de la barra toman el ancho de su texto para que "Mis reservas" quepa en una línea.
+
+## Fases 6 y 7 · Artefactos UX y calidad
+
+- Las emociones y los puntos de dolor del journey map siguen siendo los de la v1 hasta hacer las pruebas del Sprint 3; la página lo indica.
+- La tarjeta de viaje agotado ya no usa transparencia (el contraste no cumplía): se distingue con fondo crema y la insignia "Agotado".
+- Las tablas con desplazamiento reciben el foco del teclado y tienen nombre accesible.
+- axe se ejecuta en todas las pantallas a 360 y 1440 px; el desplazamiento horizontal se revisa además a 768 px (`tests/e2e/calidad.spec.js`).
