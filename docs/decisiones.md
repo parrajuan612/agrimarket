@@ -55,3 +55,10 @@
 - El texto de términos se actualizó: los datos ya se guardan en un servidor.
 - El carrito se vacía al ingresar o salir, para no mezclar cuentas.
 - Las pruebas E2E usan `@playwright/test` con el Chrome instalado, en el puerto 3187.
+
+## 2026-12-11 · Fase 5 (usabilidad H1–H8)
+
+- H1: en escritorio el logo ya está en la barra superior, así que el encabezado del panel conserva el título.
+- H3: el botón "Ya llegué" pide confirmación (como en Mis viajes), porque la llegada no se puede deshacer.
+- H4: por correo se muestra el mismo aviso con la dirección parcialmente oculta.
+- H7: el perfil es un botón en el encabezado que abre nombre, ubicación y "Cerrar sesión"; las opciones de la barra toman el ancho de su texto para que "Mis reservas" quepa en una línea.
