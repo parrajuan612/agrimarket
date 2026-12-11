@@ -329,3 +329,13 @@ details.tabla-detalle > summary { cursor: pointer; font-weight: var(--peso-etiqu
 .esqueleto { min-height: 7rem; background: linear-gradient(90deg, #ECEAE3 25%, #F7F5EF 50%, #ECEAE3 75%); background-size: 200% 100%; animation: esqueleto 1.4s linear infinite; }
 @keyframes esqueleto { to { background-position: -200% 0; } }
 @media (prefers-reduced-motion: reduce) { .esqueleto { animation: none; } }
+
+/* ---- H1: los paneles principales muestran el logo en lugar de "Atrás" ---- */
+.encabezado__logo, .encabezado__logo .icono, .encabezado__logo .logo__acento { color: var(--color-sobre-primario); }
+.encabezado__logo { padding-inline: var(--esp-2); }
+.encabezado--panel .encabezado__titulo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (min-width: 1200px) {
+  /* En escritorio el logo ya está en la barra superior. */
+  .encabezado__logo { display: none; }
+  .encabezado--panel .encabezado__titulo { position: static; width: auto; height: auto; clip-path: none; padding-inline: var(--esp-2); }
+}

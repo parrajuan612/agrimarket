@@ -31,3 +31,13 @@ test('H4 · código por SMS con número oculto, aviso de demo y reenvío a los 3
   await expect(page.getByText('Te enviamos un código nuevo')).toBeVisible();
   await expect(reenviar).toBeDisabled();
 });
+
+test('H1 · los paneles muestran el logo y no la flecha de volver', async ({ browser }) => {
+  for (const [celular, ruta] of [[LAURA, 'consumidor'], [JOSE, 'productor']]) {
+    const page = await (await browser.newContext({ viewport: { width: 390, height: 844 } })).newPage();
+    await ingresar(page, celular);
+    await page.goto(`/${ruta}/panel.html`);
+    await expect(page.locator('.encabezado__logo')).toBeVisible();
+    await expect(page.locator('.encabezado [data-atras]')).toHaveCount(0);
+  }
+});
