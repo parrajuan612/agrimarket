@@ -26,3 +26,7 @@ Resumen para el documento final, generado con `git log`. El historial completo e
 | `f099556` | 2026-12-11 09:54 | docs: decisiones de las mejoras de usabilidad |
 | `006363c` | 2026-12-11 10:11 | docs(ux): user flow y journey map v2 |
 | `04e3f3f` | 2026-12-11 10:28 | test(S3-09): accesibilidad con axe y ancho sin desplazamiento |
+| `122d61a` | 2026-12-11 10:28 | docs: backlog, retrospectivas y protocolo de pruebas |
+| `9d5de33` | 2026-12-11 10:30 | chore(S3-13): script para crear el tablero de GitHub Projects |
+| `efd8e89` | 2026-12-11 12:23 | fix(S3-09): Liquidar ya no se sale del ancho en celular |
+| `08c8e87` | 2026-12-11 12:23 | ci: despliegue en Render |
