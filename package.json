@@ -9,5 +9,14 @@
   },
   "devDependencies": {
     "playwright": "^1.66.0"
+  },
+  "dependencies": {
+    "express": "^4.22.3"
+  },
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "capturas:v1": "node tests/capturar-v1.mjs"
   }
 }

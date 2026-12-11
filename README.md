@@ -1,0 +1,40 @@
+# AgriMarket
+
+Preventa logística que conecta pequeños productores agrícolas con consumidores urbanos: el productor publica la carga de su camión antes de viajar y los consumidores reservan fracciones en kilos. Al llegar, el sobrante y los productos con imperfecciones estéticas se liquidan con descuento.
+
+Proyecto de Análisis y Diseño de Sistemas · Universidad Iberoamericana · Docente: Tatiana Cabrera · Autor: Juan Camilo Parra Mancera.
+
+## Estado
+
+MVP en construcción (Sprint 3). Hoy el servidor entrega el prototipo v1, que todavía guarda sus datos en el navegador. La base de datos y la API llegan en las siguientes fases ([plan](docs/SDD.md)).
+
+## Cómo ejecutarlo
+
+Requiere Node.js 20 o superior.
+
+```bash
+npm install
+npm start        # http://localhost:3000
+```
+
+## Usuarios de demostración
+
+| Rol | Nombre | Celular | Código |
+|---|---|---|---|
+| Productor | Don José Ramírez | 3105550101 | 1234 |
+| Consumidora | Laura Gómez | 3105551234 | 1234 |
+
+## Carpetas
+
+| Carpeta | Contenido |
+|---|---|
+| `public/` | Frontend (HTML, CSS y JavaScript) |
+| `server/` | Servidor Express |
+| `docs/` | Especificación (SDD) y decisiones |
+| `capturas/` | Pantallas antes (`v1`) y después (`v2`) |
+| `tests/` | Verificaciones automáticas |
+
+## Enlaces
+
+- Aplicación publicada: pendiente
+- Video: pendiente

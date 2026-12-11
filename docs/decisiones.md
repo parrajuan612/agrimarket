@@ -18,3 +18,8 @@
 - `wget` solo descargó 7 archivos (no sigue los `import` de módulos); el resto se bajó siguiendo las rutas del código, incluidas las imágenes de `assets/productos/`, que se arman en JavaScript.
 - Netlify había publicado 19 enlaces como `href='/ruta'` sin `.html`; se devolvieron a rutas relativas con `.html`.
 - La verificación usa `python3 -m http.server` y no `npx serve`, porque este último pierde los parámetros (`?id=`) al redirigir.
+
+## 2026-12-11 · Fase 1
+
+- Se agrega `GET /api/salud` (no está en la tabla del SDD §8) como verificación de estado para Render.
+- `render.yaml` se crea desde ya para hacer el despliegue temprano (SDD §12.1).

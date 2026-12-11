@@ -4,6 +4,7 @@ import { chromium } from 'playwright';
 import { USUARIOS_DEMO } from '../public/js/datos.js';
 
 const BASE = process.env.BASE_URL ?? 'http://localhost:4173';
+const SALIDA = process.env.OUT_DIR ?? 'capturas/v1';
 const CARRITO = [{ viajeId: 'v1', productoId: 'papa', kg: 3 }, { viajeId: 'v2', productoId: 'mora', kg: 2 }];
 const siguiente = (p) => p.click('#btn-siguiente');
 
@@ -43,7 +44,7 @@ for (const [ancho, alto] of [[390, 844], [1440, 900]]) {
     // La ventana crece hasta el alto del contenido para que la barra fija quede al final y no a media página.
     const total = await page.evaluate(() => document.documentElement.scrollHeight);
     await page.setViewportSize({ width: ancho, height: Math.max(alto, total) });
-    await page.screenshot({ path: `capturas/v1/${id}-${ancho}.png` });
+    await page.screenshot({ path: `${SALIDA}/${id}-${ancho}.png` });
     await contexto.close();
   }
 }
