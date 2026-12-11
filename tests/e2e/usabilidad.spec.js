@@ -84,3 +84,10 @@ test('H7 · "Mis reservas" en la navegación y el perfil en el encabezado', asyn
   await page.getByRole('button', { name: 'Cerrar sesión' }).click();
   await page.waitForURL(/bienvenida/);
 });
+
+test('H8 · en Ofertas el botón dice "Reservar"', async ({ page }) => {
+  await ingresar(page, LAURA);
+  await page.goto('/consumidor/ofertas.html');
+  await expect(page.locator('#ofertas').getByRole('link', { name: 'Reservar', exact: true }).first()).toBeVisible();
+  await expect(page.getByText('Reservar en este camión')).toHaveCount(0);
+});
