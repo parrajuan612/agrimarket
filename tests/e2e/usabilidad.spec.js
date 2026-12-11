@@ -76,6 +76,9 @@ test('H7 · "Mis reservas" en la navegación y el perfil en el encabezado', asyn
   await ingresar(page, LAURA);
   const nav = page.locator('.nav-inferior');
   await expect(nav.getByRole('link', { name: 'Perfil' })).toHaveCount(0);
+  // Todas las etiquetas de la barra miden lo mismo de alto: ninguna se parte en dos líneas.
+  const altos = await nav.locator('.nav-inferior__enlace > span:not(.nav-inferior__contador)').evaluateAll((e) => e.map((x) => x.getBoundingClientRect().height));
+  expect(new Set(altos).size).toBe(1);
   await nav.getByRole('link', { name: 'Mis reservas' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Mis reservas' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);

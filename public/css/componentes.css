@@ -342,3 +342,8 @@ details.tabla-detalle > summary { cursor: pointer; font-weight: var(--peso-etiqu
 
 /* ---- H7: botón de perfil en el encabezado ------------------------------- */
 .encabezado__perfil { margin-left: auto; }
+/* "Mis reservas" cabe en una línea: cada opción toma el ancho que pide su texto. */
+@media (max-width: 1199px) {
+  .nav-inferior__item { flex: 1 1 auto; }
+  .nav-inferior__enlace > span { white-space: nowrap; }
+}
