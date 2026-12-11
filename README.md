@@ -55,6 +55,10 @@ Prefijo `/api`, JSON, autenticación con `Authorization: Bearer <token>`. Los er
 | `capturas/` | Pantallas antes (`v1`) y después (`v2`) |
 | `tests/` | Verificaciones automáticas |
 
+## Documentos
+
+[SDD](docs/SDD.md) · [Decisiones](docs/decisiones.md) · [Modelo de datos](docs/modelo-datos.md) · [Backlog](docs/backlog.md) · [Retrospectivas](docs/retrospectivas.md) · [Pruebas de usabilidad](docs/pruebas-usabilidad.md) · [Commits](docs/commits.md)
+
 ## Enlaces
 
 - Aplicación publicada: pendiente
