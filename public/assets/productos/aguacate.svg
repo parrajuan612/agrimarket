@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Aguacate">
+  <rect width="96" height="96" rx="16" fill="#E8F1DC"/>
+  <path d="M48 12c10 0 14 14 18 26 6 14 6 22-2 32-6 8-28 8-34 0-8-10-8-18-2-32 4-12 10-26 20-26z" fill="#35571F"/>
+  <path d="M48 20c7 0 11 11 14 22 5 12 5 18-1 26-5 6-21 6-26 0-6-8-6-14-1-26 3-11 7-22 14-22z" fill="#C5DE7D"/>
+  <circle cx="48" cy="56" r="11" fill="#8A5A2B"/><ellipse cx="44" cy="52" rx="3" ry="4" fill="#B07B45" opacity=".7"/>
+</svg>

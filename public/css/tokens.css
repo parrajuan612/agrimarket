@@ -1,0 +1,152 @@
+/* ==========================================================================
+   AgriMarket · Design tokens (SDD §4)
+   Toda la UI debe tomar sus valores de aquí. No hay colores ni tamaños
+   sueltos en los demás archivos CSS.
+   ========================================================================== */
+
+:root {
+  /* ---- 4.1 Color ------------------------------------------------------- */
+  --color-primario-700: #2E7D32;   /* botón principal, enlaces, encabezado (blanco 5.1:1) */
+  --color-primario-800: #1B5E20;   /* hover / activo (7.9:1) */
+  --color-primario-100: #E8F5E9;   /* fondos suaves, chips seleccionados */
+
+  --color-acento-700: #C2410C;     /* ofertas, liquidación (blanco 5.2:1) */
+  --color-acento-100: #FFEDD5;     /* fondo etiqueta oferta */
+  --color-acento-texto: #7C2D12;   /* texto sobre acento-100 (8:1) */
+
+  --color-fondo: #FAF7F0;          /* crema */
+  --color-superficie: #FFFFFF;
+  --color-texto: #1F2A1F;
+  --color-texto-suave: #4B5A4B;
+  --color-borde: #D6D3C9;
+
+  --color-exito: #2E7D32;
+  --color-error: #B3261E;          /* blanco 6.5:1 */
+  --color-error-fondo: #FDECEA;
+  --color-info: #1565C0;           /* estado "En ruta" (blanco 5.7:1) */
+  --color-info-fondo: #E3F0FD;
+  --color-alerta: #8A6100;         /* texto de advertencia */
+  --color-alerta-fondo: #FFF4CC;
+
+  --color-sobre-primario: #FFFFFF; /* texto sobre botones/relleno de color */
+  --color-foco: var(--color-info); /* anillo de foco: #1565C0 */
+  --color-overlay: rgba(31, 42, 31, .55);
+
+  /* Extensión al SDD: color del modo wireframe (SDD §9) */
+  --wf-0: #FFFFFF;
+  --wf-1: #EEEEEE;
+  --wf-2: #BBBBBB;
+  --wf-3: #555555;
+  --wf-4: #222222;
+
+  /* ---- 4.2 Tipografía --------------------------------------------------- */
+  --fuente-base: "Nunito", system-ui, sans-serif;
+  --fuente-wireframe: system-ui, sans-serif;
+
+  --peso-texto: 400;
+  --peso-etiqueta: 600;
+  --peso-boton: 700;
+  --peso-titulo: 800;
+
+  --texto-xs: 14px;
+  --texto-base: 16px;
+  --texto-lg: 18px;
+  --texto-xl: 22px;
+  --texto-2xl: 28px;
+  --texto-3xl: 36px;
+
+  --interlineado-cuerpo: 1.5;
+  --interlineado-titulo: 1.2;
+
+  /* ---- 4.3 Espaciado, forma y elevación -------------------------------- */
+  --esp-1: 4px;
+  --esp-2: 8px;
+  --esp-3: 12px;
+  --esp-4: 16px;
+  --esp-5: 24px;
+  --esp-6: 32px;
+  --esp-7: 48px;
+
+  --radio-sm: 8px;
+  --radio-md: 12px;
+  --radio-lg: 20px;
+  --radio-pill: 999px;
+
+  --sombra-1: 0 1px 3px rgba(31, 42, 31, .12);
+  --sombra-2: 0 6px 18px rgba(31, 42, 31, .12);
+
+  --tactil: 48px;                  /* área táctil vigente (cambia con el tema) */
+  --tactil-min: 48px;
+  --tactil-productor: 64px;
+
+  --borde-1: 1px;
+  --borde-2: 2px;
+  --foco-grosor: 3px;
+  --foco-offset: 2px;
+
+  --icono-sm: 20px;
+  --icono-md: 24px;
+  --icono-lg: 32px;
+  --icono-xl: 48px;
+
+  --icono-2xl: 64px;
+
+  /* Tamaños de ilustración, piezas y contenedores (antes literales en píxeles) */
+  --ilustracion-sm: 56px;          /* miniatura en el carrito */
+  --ilustracion-md: 72px;          /* producto en tarjeta */
+  --ilustracion-lg: 96px;          /* estado vacío, selector de producto */
+  --tam-qr: 200px;                 /* código QR del comprobante */
+  --ancho-stepper: 88px;           /* campo de kilos (stepper) */
+  --ancho-stepper-productor: 112px;
+  --ancho-celda-icono: 112px;      /* guía de estilos: rejilla de íconos */
+  --ancho-celda-muestra: 220px;    /* guía de estilos: muestras de color */
+  --ancho-demo-radio: 96px;
+  --ancho-demo-sombra: 128px;
+  --alto-demo: 64px;
+  --ancho-carrusel-item: 300px;
+  --ancho-bloque-min: 200px;       /* bloques de perfil lado a lado */
+  --ancho-toast: 420px;
+  --ancho-demo-nav: 420px;         /* guía de estilos: maqueta de navegación */
+  --ancho-hero: 720px;
+  --ancho-dona: 280px;             /* gráfico de dona (R05) */
+  --ancho-variante-min: 180px;     /* guía de estilos: variantes de botón */
+  --ancho-demo-col-md: 260px;
+  --ancho-demo-col-lg: 280px;
+  --ancho-demo-dona: 360px;
+  --texto-etiqueta-wf: 10px;       /* etiquetas del modo wireframe */
+  --ancho-modal: 480px;
+  --ancho-diagrama: 560px;         /* diagramas del User Flow */
+  --ancho-tabla-journey: 940px;
+  --ancho-columna-titulos: 128px;  /* journey map: columna fija de títulos */
+  --alto-curva-emocion: 112px;
+  --subrayado-offset: 3px;
+  --fuera-de-pantalla: -100px;     /* enlace "Saltar al contenido" oculto */
+
+  --ancho-contenido: 1120px;       /* escritorio (SDD §8) */
+  --ancho-lectura: 640px;          /* formularios y flujos lineales */
+  --alto-nav-inferior: 64px;
+  --alto-nav-superior: 64px;
+
+  --duracion: 180ms;
+  --curva: cubic-bezier(.2, .7, .2, 1);
+
+  --z-nav: 20;
+  --z-modal: 40;
+  --z-toast: 50;
+}
+
+/* ---- Tema productor (SDD §4.2): letra más grande y áreas táctiles de 64 px */
+.tema-productor {
+  --texto-xs: 16px;
+  --texto-base: 18px;
+  --texto-lg: 20px;
+  --texto-xl: 24px;
+  --texto-2xl: 30px;
+  --texto-3xl: 36px;
+  --tactil: var(--tactil-productor);
+}
+
+/* Breakpoints (mobile-first). Las custom properties no sirven en @media, así
+   que los valores quedan documentados aquí y se usan literalmente:
+     tablet:    @media (min-width: 768px)
+     escritorio:@media (min-width: 1200px) */

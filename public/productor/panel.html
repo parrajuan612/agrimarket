@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inicio del productor · AgriMarket</title>
+  <meta name="description" content="Cuánto llevas vendido y las acciones principales de tu viaje.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/componentes.css">
+  <link rel="stylesheet" href="../css/pantallas.css">
+  <link rel="stylesheet" href="../css/wireframe.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%232E7D32%27 stroke-width=%272.5%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M5 19c0-8 5-14 15-14 0 10-6 15-14 15%27/%3E%3Cpath d=%27M5 19c2-5 6-8 10-10%27/%3E%3C/svg%3E">
+</head>
+<body data-rol="productor" data-pantalla="R01">
+  <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+  <div data-nav data-nav-activo="inicio"></div>
+
+  <header class="encabezado" data-component="Encabezado">
+    <button type="button" class="encabezado__btn" id="btn-atras" data-atras="productor/panel.html" aria-label="Volver"><svg class="icono" aria-hidden="true"><use href="../assets/icons.svg#i-atras"/></svg></button>
+    <p class="encabezado__titulo" role="presentation">Inicio</p>
+  </header>
+
+  <main id="contenido" class="contenedor pagina con-nav-inferior">
+    <h1 id="saludo">Buenos días</h1>
+    <div id="viaje-actual"></div>
+    <nav class="acciones-productor" aria-label="Acciones principales" data-component="AccionesProductor">
+      <a class='btn btn--primario btn--grande-icono' href="nuevo-viaje.html"><svg class="icono" aria-hidden="true"><use href="../assets/icons.svg#i-mas"/></svg>Nuevo viaje</a>
+      <a class='btn btn--secundario btn--grande-icono' href="mis-viajes.html"><svg class="icono" aria-hidden="true"><use href="../assets/icons.svg#i-camion"/></svg>Mis viajes</a>
+      <a class='btn btn--acento btn--grande-icono' href="liquidar.html"><svg class="icono" aria-hidden="true"><use href="../assets/icons.svg#i-oferta"/></svg>Liquidar sobrante</a>
+      <a class='btn btn--secundario btn--grande-icono' href="reportes.html"><svg class="icono" aria-hidden="true"><use href="../assets/icons.svg#i-grafico"/></svg>Mis ventas</a>
+    </nav>
+    <div id="aviso-pedidos" aria-live="polite"></div>
+  </main>
+
+  <footer class="pie-version con-nav-inferior">Prototipo v1</footer>
+  <script type="module" src="../js/pantallas/panel-productor.js"></script>
+</body>
+</html>

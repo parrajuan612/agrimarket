@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crear cuenta · AgriMarket</title>
+  <meta name="description" content="Crea tu cuenta de AgriMarket como productor o comprador en tres pasos.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/pantallas.css">
+  <link rel="stylesheet" href="css/wireframe.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%232E7D32%27 stroke-width=%272.5%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M5 19c0-8 5-14 15-14 0 10-6 15-14 15%27/%3E%3Cpath d=%27M5 19c2-5 6-8 10-10%27/%3E%3C/svg%3E">
+</head>
+<body data-rol="publico" data-pantalla="P03">
+  <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+
+  <header class="encabezado" data-component="Encabezado">
+    <button type="button" class="encabezado__btn" id="btn-atras" aria-label="Volver"><svg class="icono" aria-hidden="true"><use href="assets/icons.svg#i-atras"/></svg></button>
+    <p class="encabezado__titulo" role="presentation">Crear cuenta</p>
+  </header>
+
+  <main id="contenido" class="contenedor contenedor--lectura auth">
+    <div id="pasos"></div>
+
+    <form id="form-registro" class="pila pila--lg" novalidate>
+      <!-- Paso 1 -->
+      <section data-paso="0" class="pila" aria-labelledby="t-p1">
+        <h1 id="t-p1">¿Cómo vas a usar AgriMarket?</h1>
+        <fieldset class="selector-rol" role="radiogroup" data-component="SelectorRol" aria-describedby="rol-error">
+          <legend class="solo-lectores">Elige tu rol</legend>
+          <label class="selector-rol__opcion">
+            <input type="radio" name="rol" value="productor">
+            <span class="selector-rol__tarjeta"><svg class="icono" aria-hidden="true"><use href="assets/icons.svg#i-camion"/></svg>Soy productor<span class="selector-rol__marca"><svg class="icono icono--sm" aria-hidden="true"><use href="assets/icons.svg#i-check"/></svg>Elegido</span></span>
+          </label>
+          <label class="selector-rol__opcion">
+            <input type="radio" name="rol" value="consumidor">
+            <span class="selector-rol__tarjeta"><svg class="icono" aria-hidden="true"><use href="assets/icons.svg#i-carrito"/></svg>Soy comprador<span class="selector-rol__marca"><svg class="icono icono--sm" aria-hidden="true"><use href="assets/icons.svg#i-check"/></svg>Elegido</span></span>
+          </label>
+        </fieldset>
+        <p class="campo__error" id="rol-error" aria-live="polite"></p>
+      </section>
+
+      <!-- Paso 2 -->
+      <section data-paso="1" class="pila oculto" aria-labelledby="t-p2">
+        <h1 id="t-p2">Cuéntanos de ti</h1>
+        <div class="campo" data-component="CampoTexto">
+          <label class="campo__label" for="nombre">Tu nombre completo</label>
+          <div class="campo__control"><input class="campo__input" id="nombre" name="nombre" autocomplete="name" placeholder="Ej. José Ramírez"></div>
+        </div>
+        <div class="campo" data-component="CampoTexto">
+          <label class="campo__label" for="celular">Tu número de celular</label>
+          <div class="campo__control">
+            <span class="campo__prefijo" aria-hidden="true">+57</span>
+            <input class="campo__input" id="celular" name="celular" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="310 555 1234">
+          </div>
+        </div>
+        <div class="campo" data-component="CampoTexto">
+          <label class="campo__label" for="ubicacion" id="ubicacion-label">Barrio y ciudad</label>
+          <div class="campo__control"><input class="campo__input" id="ubicacion" name="ubicacion" autocomplete="address-level2" placeholder="Ej. Chapinero, Bogotá"></div>
+        </div>
+        <div class="campo oculto" id="campo-finca" data-component="CampoTexto">
+          <label class="campo__label" for="finca">Nombre de tu finca o asociación <span class="texto-suave">(opcional)</span></label>
+          <div class="campo__control"><input class="campo__input" id="finca" name="finca" placeholder="Ej. Asociación Agrosiempre"></div>
+        </div>
+      </section>
+
+      <!-- Paso 3 -->
+      <section data-paso="2" class="pila oculto" aria-labelledby="t-p3">
+        <h1 id="t-p3">Revisa y crea tu cuenta</h1>
+        <dl class="tarjeta resumen-registro" id="resumen-registro" data-component="ResumenRegistro"></dl>
+        <div class="campo" data-component="CampoTexto">
+          <label class="opcion" for="terminos">
+            <input type="checkbox" id="terminos" name="terminos">
+            <span>Acepto los <a href="#terminos" id="ver-terminos">términos y condiciones</a> y el tratamiento de mis datos.</span>
+          </label>
+        </div>
+      </section>
+
+      <div class="pila pila--sm">
+        <button type="submit" class="btn btn--primario btn--bloque" id="btn-siguiente">Continuar</button>
+        <button type="button" class="btn btn--texto oculto" id="btn-anterior">Volver al paso anterior</button>
+      </div>
+    </form>
+
+    <p class="texto-centro">¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a></p>
+  </main>
+
+  <footer class="pie-version">Prototipo v1</footer>
+  <script type="module" src="js/pantallas/registro.js"></script>
+</body>
+</html>

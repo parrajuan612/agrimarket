@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ofertas · AgriMarket</title>
+  <meta name="description" content="Productos imperfectos pero 100% frescos con descuento.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/componentes.css">
+  <link rel="stylesheet" href="../css/pantallas.css">
+  <link rel="stylesheet" href="../css/wireframe.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%232E7D32%27 stroke-width=%272.5%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M5 19c0-8 5-14 15-14 0 10-6 15-14 15%27/%3E%3Cpath d=%27M5 19c2-5 6-8 10-10%27/%3E%3C/svg%3E">
+</head>
+<body data-rol="consumidor" data-pantalla="C07">
+  <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+  <div data-nav data-nav-activo="ofertas"></div>
+
+  <header class="encabezado" data-component="Encabezado">
+    <button type="button" class="encabezado__btn" data-atras="consumidor/panel.html" aria-label="Volver"><svg class="icono" aria-hidden="true"><use href="../assets/icons.svg#i-atras"/></svg></button>
+    <p class="encabezado__titulo" role="presentation">Ofertas</p>
+  </header>
+
+  <main id="contenido" class="contenedor pagina con-nav-inferior">
+    <h1>Ofertas · Cero desperdicio</h1>
+    <section class="aviso aviso--oferta banner-oferta" aria-labelledby="t-banner" data-component="BannerOferta">
+      <svg class="icono icono--lg" aria-hidden="true"><use href="../assets/icons.svg#i-reciclaje"/></svg>
+      <div>
+        <h2 id="t-banner">Productos imperfectos, 100% frescos</h2>
+        <p>Cambian en forma o tamaño, no en sabor ni calidad. Los salvamos del desperdicio y tú ahorras.</p>
+        <button type="button" class="btn btn--texto" id="que-significa">¿Qué significa?</button>
+      </div>
+    </section>
+    <p class="fila" id="cuenta-regresiva" aria-live="polite"></p>
+    <div id="ofertas" class="pila pila--lg"></div>
+  </main>
+
+  <footer class="pie-version con-nav-inferior">Prototipo v1</footer>
+  <script type="module" src="../js/pantallas/ofertas.js"></script>
+</body>
+</html>

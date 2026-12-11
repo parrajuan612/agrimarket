@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iniciar sesión · AgriMarket</title>
+  <meta name="description" content="Entra a AgriMarket con tu celular o tu correo.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/pantallas.css">
+  <link rel="stylesheet" href="css/wireframe.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%232E7D32%27 stroke-width=%272.5%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M5 19c0-8 5-14 15-14 0 10-6 15-14 15%27/%3E%3Cpath d=%27M5 19c2-5 6-8 10-10%27/%3E%3C/svg%3E">
+</head>
+<body data-rol="publico" data-pantalla="P02">
+  <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+
+  <header class="encabezado" data-component="Encabezado">
+    <button type="button" class="encabezado__btn" data-atras="bienvenida.html" aria-label="Volver"><svg class="icono" aria-hidden="true"><use href="assets/icons.svg#i-atras"/></svg></button>
+    <p class="encabezado__titulo" role="presentation">AgriMarket</p>
+  </header>
+
+  <main id="contenido" class="contenedor contenedor--lectura auth">
+    <h1>Iniciar sesión</h1>
+    <p class="texto-suave">Elige cómo quieres entrar.</p>
+
+    <div class="pestanas" role="tablist" aria-label="Forma de ingreso" data-component="Pestanas">
+      <button type="button" class="pestanas__tab" role="tab" id="tab-celular" aria-controls="panel-celular" aria-selected="true">
+        <svg class="icono icono--sm" aria-hidden="true"><use href="assets/icons.svg#i-telefono"/></svg> Celular</button>
+      <button type="button" class="pestanas__tab" role="tab" id="tab-correo" aria-controls="panel-correo" aria-selected="false" tabindex="-1">
+        <svg class="icono icono--sm" aria-hidden="true"><use href="assets/icons.svg#i-correo"/></svg> Correo</button>
+    </div>
+
+    <!-- Celular · paso 1 -->
+    <section id="panel-celular" role="tabpanel" aria-labelledby="tab-celular" class="auth__panel pila">
+      <form id="form-celular" class="pila" novalidate data-component="FormularioCelular">
+        <div class="campo" data-component="CampoTexto">
+          <label class="campo__label" for="celular">Tu número de celular</label>
+          <div class="campo__control">
+            <span class="campo__prefijo" aria-hidden="true">+57</span>
+            <input class="campo__input" id="celular" name="celular" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="310 555 1234">
+          </div>
+          <p class="campo__ayuda" id="celular-ayuda">10 números, empieza por 3.</p>
+        </div>
+        <button type="submit" class="btn btn--primario btn--bloque">Recibir código</button>
+      </form>
+
+      <!-- Celular · paso 2 (oculto hasta pedir el código) -->
+      <form id="form-otp" class="pila oculto" novalidate data-component="FormularioOTP">
+        <p id="otp-mensaje" aria-live="polite"></p>
+        <div class="campo" id="campo-otp">
+          <p class="campo__label" id="otp-etiqueta">Código de 4 números</p>
+          <div class="otp" role="group" aria-labelledby="otp-etiqueta" data-component="CasillasOTP">
+            <input class="campo__input otp__casilla" id="otp-1" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Número 1 del código">
+            <input class="campo__input otp__casilla" id="otp-2" inputmode="numeric" maxlength="1" aria-label="Número 2 del código">
+            <input class="campo__input otp__casilla" id="otp-3" inputmode="numeric" maxlength="1" aria-label="Número 3 del código">
+            <input class="campo__input otp__casilla" id="otp-4" inputmode="numeric" maxlength="1" aria-label="Número 4 del código">
+          </div>
+        </div>
+        <button type="submit" class="btn btn--primario btn--bloque">Entrar</button>
+        <button type="button" class="btn btn--texto" id="cambiar-numero">Cambiar de número</button>
+      </form>
+    </section>
+
+    <!-- Correo -->
+    <section id="panel-correo" role="tabpanel" aria-labelledby="tab-correo" class="auth__panel pila oculto">
+      <form id="form-correo" class="pila" novalidate data-component="FormularioCorreo">
+        <div class="campo" data-component="CampoTexto">
+          <label class="campo__label" for="correo">Correo electrónico</label>
+          <div class="campo__control"><input class="campo__input" id="correo" name="correo" type="email" autocomplete="email" placeholder="laura@agrimarket.co"></div>
+        </div>
+        <div class="campo" data-component="CampoTexto">
+          <label class="campo__label" for="clave">Contraseña</label>
+          <div class="campo__control"><input class="campo__input" id="clave" name="clave" type="password" autocomplete="current-password"></div>
+        </div>
+        <button type="submit" class="btn btn--primario btn--bloque">Entrar</button>
+      </form>
+    </section>
+
+    <p class="texto-centro">¿No tienes cuenta? <a href="registro.html">Regístrate</a></p>
+
+    <aside class="auth__demo" aria-labelledby="t-demo" data-component="AccesoDemo">
+      <h2 id="t-demo" class="texto-xs texto-suave">Acceso rápido para la demo</h2>
+      <div class="fila fila--envolver">
+        <button type="button" class="btn btn--texto" data-demo="jose">Don José (Productor)</button>
+        <button type="button" class="btn btn--texto" data-demo="laura">Laura (Consumidora)</button>
+      </div>
+      <p class="texto-xs texto-suave">Celular de prueba: 310 555 0101 (productor) o 310 555 1234 (consumidora). Código: 1234.</p>
+    </aside>
+  </main>
+
+  <footer class="pie-version">Prototipo v1</footer>
+  <script type="module" src="js/pantallas/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgriMarket · Del campo a tu mesa</title>
+  <meta name="description" content="Reserva frutas y verduras frescas directamente del camión del productor, sin intermediarios.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/pantallas.css">
+  <link rel="stylesheet" href="css/wireframe.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%232E7D32%27 stroke-width=%272.5%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M5 19c0-8 5-14 15-14 0 10-6 15-14 15%27/%3E%3Cpath d=%27M5 19c2-5 6-8 10-10%27/%3E%3C/svg%3E">
+</head>
+<body data-rol="publico" data-pantalla="P01">
+  <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+
+  <header class="bienvenida-cabecera contenedor" data-component="Encabezado">
+    <a aria-label='AgriMarket, inicio' class='logo' href="bienvenida.html"><svg class="icono" aria-hidden="true"><use href="assets/icons.svg#i-hoja"/></svg><span class="logo__texto">Agri<span class="logo__acento">Market</span></span></a>
+    <a class='btn btn--texto' href="login.html">Iniciar sesión</a>
+  </header>
+
+  <main id="contenido" class="contenedor bienvenida">
+    <section class="bienvenida__hero" aria-labelledby="titulo" data-component="Hero">
+      <h1 id="titulo">Del campo a tu mesa, sin intermediarios</h1>
+      <p class="bienvenida__sub">Reserva kilos del camión del productor antes de que llegue a Bogotá. Fresco, a precio justo y sin desperdicio.</p>
+      <div class="bienvenida__acciones">
+        <a class='btn btn--primario btn--bloque' href="consumidor/viajes.html"><svg class="icono" aria-hidden="true"><use href="assets/icons.svg#i-camion"/></svg>Ver camiones en ruta</a>
+        <a class='btn btn--acento btn--bloque' href="consumidor/ofertas.html"><svg class="icono" aria-hidden="true"><use href="assets/icons.svg#i-oferta"/></svg>Ver ofertas del día</a>
+      </div>
+    </section>
+
+    <section class="tarjeta bienvenida__productor" aria-labelledby="t-prod" data-component="LlamadoProductor">
+      <svg class="icono icono--xl" aria-hidden="true"><use href="assets/icons.svg#i-camion"/></svg>
+      <div>
+        <h2 id="t-prod">¿Eres productor?</h2>
+        <p class="texto-suave">Publica la carga de tu camión antes de viajar y viaja con ventas aseguradas.</p>
+      </div>
+      <a class='btn btn--secundario' href="registro.html?rol=productor">Publica tu carga</a>
+    </section>
+
+    <section aria-labelledby="t-como" data-component="ComoFunciona">
+      <h2 id="t-como">Así funciona</h2>
+      <ol class="pasos-como">
+        <li class="pasos-como__paso tarjeta">
+          <span class="pasos-como__num" aria-hidden="true">1</span>
+          <svg class="icono icono--lg" aria-hidden="true"><use href="assets/icons.svg#i-camion"/></svg>
+          <h3>El productor publica</h3>
+          <p class="texto-suave">Cuenta qué lleva en el camión y cuándo llega.</p>
+        </li>
+        <li class="pasos-como__paso tarjeta">
+          <span class="pasos-como__num" aria-hidden="true">2</span>
+          <svg class="icono icono--lg" aria-hidden="true"><use href="assets/icons.svg#i-balanza"/></svg>
+          <h3>Tú reservas</h3>
+          <p class="texto-suave">Eliges los kilos que necesitas y recibes tu código.</p>
+        </li>
+        <li class="pasos-como__paso tarjeta">
+          <span class="pasos-como__num" aria-hidden="true">3</span>
+          <svg class="icono icono--lg" aria-hidden="true"><use href="assets/icons.svg#i-ubicacion"/></svg>
+          <h3>Recoges fresco</h3>
+          <p class="texto-suave">Pasas por el punto de encuentro y listo.</p>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="pie-version">Prototipo v1 · <a href="index.html">Hub del prototipo</a></footer>
+  <script type="module" src="js/ui.js"></script>
+</body>
+</html>

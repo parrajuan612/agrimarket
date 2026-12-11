@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Papa">
+  <rect width="96" height="96" rx="16" fill="#F3E7CF"/>
+  <ellipse cx="48" cy="52" rx="30" ry="22" fill="#C9A063"/>
+  <ellipse cx="40" cy="46" rx="12" ry="7" fill="#DDB97E" opacity=".7"/>
+  <circle cx="58" cy="56" r="2" fill="#8B6A35"/><circle cx="36" cy="60" r="2" fill="#8B6A35"/><circle cx="64" cy="48" r="2" fill="#8B6A35"/>
+</svg>

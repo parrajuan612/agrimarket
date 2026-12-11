@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Zanahoria">
+  <rect width="96" height="96" rx="16" fill="#FFEEDC"/>
+  <path d="M30 34c-4 4 28 46 40 40 6-3-8-36-40-40z" fill="#E8730C" transform="rotate(-8 48 50)"/>
+  <path d="M42 46l6 3M50 56l6 3M38 38l5 2" stroke="#B35309" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M30 32l-10-8M30 32l-4-12M30 32l-12 0" stroke="#2E7D32" stroke-width="4" stroke-linecap="round"/>
+</svg>

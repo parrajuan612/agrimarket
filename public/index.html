@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgriMarket · Hub del prototipo</title>
+  <meta name="description" content="Índice de todas las pantallas del prototipo navegable de AgriMarket.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/pantallas.css">
+  <link rel="stylesheet" href="css/wireframe.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%232E7D32%27 stroke-width=%272.5%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M5 19c0-8 5-14 15-14 0 10-6 15-14 15%27/%3E%3Cpath d=%27M5 19c2-5 6-8 10-10%27/%3E%3C/svg%3E">
+</head>
+<body data-rol="publico" data-pantalla="P00">
+  <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+
+  <header class="hub-cabecera" data-component="Encabezado">
+    <div class="contenedor">
+      <span class="logo hub-cabecera__logo"><svg class="icono" aria-hidden="true"><use href="assets/icons.svg#i-hoja"/></svg><span class="logo__texto">Agri<span class="logo__acento">Market</span></span></span>
+      <h1>Hub del prototipo</h1>
+      <p>Del campo a tu mesa, sin intermediarios. Prototipo navegable de UI/UX · Actividad 2.</p>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenedor hub">
+    <section class="tarjeta hub-panel" aria-labelledby="h-herr" data-component="PanelHerramientas">
+      <h2 id="h-herr">Herramientas de prueba</h2>
+      <div class="hub-panel__fila">
+        <label class="interruptor">
+          <input type="checkbox" role="switch" id="wf-interruptor">
+          <span class="interruptor__pista" aria-hidden="true"></span>
+          <span class="interruptor__texto">Modo wireframe</span>
+        </label>
+        <button type="button" class="btn btn--secundario" id="btn-reiniciar"><svg class="icono" aria-hidden="true"><use href="assets/icons.svg#i-reciclaje"/></svg>Reiniciar datos de prueba</button>
+      </div>
+      <div class="hub-panel__fila">
+        <p class="hub-panel__sesion" id="sesion-actual" aria-live="polite"></p>
+        <div class="hub-panel__botones">
+          <button type="button" class="btn btn--texto" data-entrar="laura">Entrar como Laura (Consumidora)</button>
+          <button type="button" class="btn btn--texto" data-entrar="jose">Entrar como Don José (Productor)</button>
+        </div>
+      </div>
+      <p class="texto-xs texto-suave">Las pantallas de Consumidor y Productor piden sesión. Usa estos botones para saltar directo. El modo wireframe también se activa con <code>?wf=1</code> en la URL.</p>
+    </section>
+
+    <div id="grupos" class="pila pila--lg"></div>
+  </main>
+
+  <footer class="pie-version">Prototipo v1</footer>
+  <script type="module" src="js/pantallas/hub.js"></script>
+</body>
+</html>

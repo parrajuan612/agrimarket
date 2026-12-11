@@ -1,0 +1,128 @@
+/* AgriMarket · Modo wireframe (SDD §9)
+   Se activa con body.modo-wireframe (interruptor del hub, ?wf=1 / ?wf=0).
+   Estrategia: se reasignan los tokens a la escala de grises y se quitan
+   sombras, radios e ilustraciones. Ningún componente se redefine. */
+
+body.modo-wireframe {
+  --color-primario-700: var(--wf-4);
+  --color-primario-800: #000000;
+  --color-primario-100: var(--wf-1);
+  --color-acento-700: var(--wf-3);
+  --color-acento-100: var(--wf-1);
+  --color-acento-texto: var(--wf-4);
+  --color-fondo: var(--wf-0);
+  --color-superficie: var(--wf-0);
+  --color-texto: var(--wf-4);
+  --color-texto-suave: var(--wf-3);
+  --color-borde: var(--wf-2);
+  --color-exito: var(--wf-4);
+  --color-error: var(--wf-4);
+  --color-error-fondo: var(--wf-1);
+  --color-info: var(--wf-4);
+  --color-info-fondo: var(--wf-1);
+  --color-alerta: var(--wf-4);
+  --color-alerta-fondo: var(--wf-1);
+  --color-foco: var(--wf-4);
+  --color-overlay: rgba(34, 34, 34, .45);
+  --radio-sm: 0;
+  --radio-md: 0;
+  --radio-lg: 0;
+  --radio-pill: 0;
+  --sombra-1: none;
+  --sombra-2: none;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--wf-0);
+  color: var(--wf-4);
+}
+
+body.modo-wireframe *,
+body.modo-wireframe *::before,
+body.modo-wireframe *::after {
+  font-family: inherit;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  background-image: none;
+}
+
+/* Bloques principales: borde gris y etiqueta con el nombre del componente */
+body.modo-wireframe [data-component]:not(svg):not(path):not(input):not(button):not(a) {
+  position: relative;
+}
+body.modo-wireframe main [data-component]:not(.campo):not(.encabezado):not(.insignia):not(.chip):not(.nav-inferior__item):not(.otp):not(.tarjeta-producto):not(.tarjeta-viaje)::before,
+body.modo-wireframe main > section[data-component]::before {
+  content: attr(data-component);
+  position: absolute;
+  top: calc(-1 * var(--esp-2));
+  left: var(--esp-2);
+  z-index: 1;
+  pointer-events: none;
+  font-size: var(--texto-etiqueta-wf);
+  line-height: 1.2;
+  letter-spacing: .02em;
+  color: var(--wf-3);
+  background: var(--wf-1);
+  border: var(--borde-1) dashed var(--wf-2);
+  padding: 0 var(--esp-1);
+  max-width: calc(100% - var(--esp-4));
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+body.modo-wireframe [data-component="Encabezado"],
+body.modo-wireframe .tarjeta,
+body.modo-wireframe .tabla-scroll {
+  border: var(--borde-1) solid var(--wf-2);
+}
+
+/* Barras y botones: planos, sin color */
+body.modo-wireframe .encabezado { background: var(--wf-1); color: var(--wf-4); border-bottom: var(--borde-2) solid var(--wf-4); }
+body.modo-wireframe .encabezado a, body.modo-wireframe .encabezado button, body.modo-wireframe .encabezado__titulo { color: var(--wf-4); }
+body.modo-wireframe .btn { border: var(--borde-2) solid var(--wf-4); box-shadow: none; }
+body.modo-wireframe .btn--primario { background: var(--wf-4); color: var(--wf-0); }
+body.modo-wireframe .btn--acento { background: var(--wf-3); color: var(--wf-0); }
+body.modo-wireframe .btn--secundario,
+body.modo-wireframe .btn--texto,
+body.modo-wireframe .btn--peligro { background: var(--wf-0); color: var(--wf-4); }
+body.modo-wireframe .btn--texto { border-color: transparent; text-decoration: underline; }
+body.modo-wireframe .btn--peligro { border-style: dashed; }
+body.modo-wireframe .btn:disabled, body.modo-wireframe .btn[aria-disabled="true"] { background: var(--wf-1); color: var(--wf-3); border-color: var(--wf-2); }
+body.modo-wireframe .campo__input, body.modo-wireframe select, body.modo-wireframe textarea { border: var(--borde-2) solid var(--wf-3); background: var(--wf-0); }
+body.modo-wireframe .insignia, body.modo-wireframe .chip { background: var(--wf-1); color: var(--wf-4); border: var(--borde-1) solid var(--wf-3); }
+body.modo-wireframe a { color: var(--wf-4); }
+body.modo-wireframe .saltar-contenido { background: var(--wf-4); color: var(--wf-0); }
+body.modo-wireframe .barra-progreso__pista { background: var(--wf-1); border: var(--borde-1) solid var(--wf-3); }
+body.modo-wireframe .barra-progreso__relleno { background: var(--wf-2); }
+body.modo-wireframe .nav-inferior { background: var(--wf-0); border-top: var(--borde-2) solid var(--wf-4); }
+body.modo-wireframe .nav-inferior__enlace { color: var(--wf-3); }
+body.modo-wireframe .nav-inferior__enlace[aria-current="page"] { color: var(--wf-4); font-weight: 800; border-top: var(--foco-grosor) solid var(--wf-4); }
+body.modo-wireframe .pie-version { color: var(--wf-3); }
+
+/* Ilustraciones, imágenes y avatares → caja gris con diagonales (X) */
+body.modo-wireframe img,
+body.modo-wireframe .estado-vacio__ilustracion,
+body.modo-wireframe .avatar,
+body.modo-wireframe .codigo-qr__svg {
+  background-color: var(--wf-1);
+  background-image:
+    linear-gradient(to top right, transparent calc(50% - var(--borde-1)), var(--wf-2) calc(50% - var(--borde-1)), var(--wf-2) calc(50% + var(--borde-1)), transparent calc(50% + var(--borde-1))),
+    linear-gradient(to bottom right, transparent calc(50% - var(--borde-1)), var(--wf-2) calc(50% - var(--borde-1)), var(--wf-2) calc(50% + var(--borde-1)), transparent calc(50% + var(--borde-1)));
+  border: var(--borde-1) solid var(--wf-2);
+  border-radius: 0;
+}
+body.modo-wireframe img { color: transparent; object-fit: none; object-position: -9999px; }
+body.modo-wireframe .estado-vacio__ilustracion > *, body.modo-wireframe .avatar > *, body.modo-wireframe .codigo-qr__svg > * { visibility: hidden; }
+body.modo-wireframe .avatar { color: transparent; }
+body.modo-wireframe .estado-vacio__ilustracion { color: transparent; }
+
+/* Gráficos: escala de grises */
+body.modo-wireframe .grafico__barra { fill: var(--wf-2); stroke: var(--wf-4); }
+body.modo-wireframe .grafico__serie--1 { stroke: var(--wf-4); }
+body.modo-wireframe .grafico__serie--2 { stroke: var(--wf-3); }
+body.modo-wireframe .grafico__serie--3 { stroke: var(--wf-2); }
+body.modo-wireframe .leyenda__muestra--1 { background: var(--wf-4); }
+body.modo-wireframe .leyenda__muestra--2 { background: var(--wf-3); }
+body.modo-wireframe .leyenda__muestra--3 { background: var(--wf-2); }
+body.modo-wireframe .leyenda__muestra { border: var(--borde-1) solid var(--wf-4); }
+
+/* Foco visible también en wireframe */
+body.modo-wireframe :focus-visible { outline: var(--foco-grosor) solid var(--wf-4); outline-offset: var(--foco-offset); }
