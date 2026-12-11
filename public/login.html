@@ -48,21 +48,6 @@
         <button type="submit" class="btn btn--primario btn--bloque">Recibir código</button>
       </form>
 
-      <!-- Celular · paso 2 (oculto hasta pedir el código) -->
-      <form id="form-otp" class="pila oculto" novalidate data-component="FormularioOTP">
-        <p id="otp-mensaje" aria-live="polite"></p>
-        <div class="campo" id="campo-otp">
-          <p class="campo__label" id="otp-etiqueta">Código de 4 números</p>
-          <div class="otp" role="group" aria-labelledby="otp-etiqueta" data-component="CasillasOTP">
-            <input class="campo__input otp__casilla" id="otp-1" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Número 1 del código">
-            <input class="campo__input otp__casilla" id="otp-2" inputmode="numeric" maxlength="1" aria-label="Número 2 del código">
-            <input class="campo__input otp__casilla" id="otp-3" inputmode="numeric" maxlength="1" aria-label="Número 3 del código">
-            <input class="campo__input otp__casilla" id="otp-4" inputmode="numeric" maxlength="1" aria-label="Número 4 del código">
-          </div>
-        </div>
-        <button type="submit" class="btn btn--primario btn--bloque">Entrar</button>
-        <button type="button" class="btn btn--texto" id="cambiar-numero">Cambiar de número</button>
-      </form>
     </section>
 
     <!-- Correo -->
@@ -72,13 +57,25 @@
           <label class="campo__label" for="correo">Correo electrónico</label>
           <div class="campo__control"><input class="campo__input" id="correo" name="correo" type="email" autocomplete="email" placeholder="laura@agrimarket.co"></div>
         </div>
-        <div class="campo" data-component="CampoTexto">
-          <label class="campo__label" for="clave">Contraseña</label>
-          <div class="campo__control"><input class="campo__input" id="clave" name="clave" type="password" autocomplete="current-password"></div>
-        </div>
-        <button type="submit" class="btn btn--primario btn--bloque">Entrar</button>
+        <button type="submit" class="btn btn--primario btn--bloque">Recibir código</button>
       </form>
     </section>
+
+    <!-- Código (oculto hasta pedirlo) -->
+    <form id="form-otp" class="pila oculto" novalidate data-component="FormularioOTP">
+      <p id="otp-mensaje" aria-live="polite"></p>
+      <div class="campo" id="campo-otp">
+        <p class="campo__label" id="otp-etiqueta">Código de 4 números</p>
+        <div class="otp" role="group" aria-labelledby="otp-etiqueta" data-component="CasillasOTP">
+          <input class="campo__input otp__casilla" id="otp-1" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Número 1 del código">
+          <input class="campo__input otp__casilla" id="otp-2" inputmode="numeric" maxlength="1" aria-label="Número 2 del código">
+          <input class="campo__input otp__casilla" id="otp-3" inputmode="numeric" maxlength="1" aria-label="Número 3 del código">
+          <input class="campo__input otp__casilla" id="otp-4" inputmode="numeric" maxlength="1" aria-label="Número 4 del código">
+        </div>
+      </div>
+      <button type="submit" class="btn btn--primario btn--bloque">Entrar</button>
+      <button type="button" class="btn btn--texto" id="cambiar-numero">Usar otros datos</button>
+    </form>
 
     <p class="texto-centro">¿No tienes cuenta? <a href="registro.html">Regístrate</a></p>
 
@@ -92,7 +89,7 @@
     </aside>
   </main>
 
-  <footer class="pie-version">Prototipo v1</footer>
+  <footer class="pie-version">AgriMarket · MVP v2</footer>
   <script type="module" src="js/pantallas/login.js"></script>
 </body>
 </html>

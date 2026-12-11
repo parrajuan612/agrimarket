@@ -42,3 +42,16 @@
 - Ofertas solo muestra camiones en estado `llego`.
 - El teléfono del productor no sale en el catálogo público; solo en las reservas propias.
 - La prueba de reservas simultáneas pasa porque SQLite atiende las transacciones de una en una; la condición `kg_disponible >= ?` y el `CHECK` quedan como respaldo.
+
+## 2026-12-11 · Fase 4 (integración)
+
+- `public/js/estado.js` es un adaptador: pide a la API y entrega los datos con la forma que usaba el v1, para no reescribir las vistas.
+- En el navegador quedan el token, el carrito y la preferencia de modo wireframe.
+- Registro: en el paso "Confirmar" se agregan el campo del código y el aviso "Modo demo" (aprobado por Juan Camilo).
+- R03: se agrega el botón "Marcar entregado" (SDD §2.1), que el v1 no tenía.
+- C03: se quita la calificación del productor, porque las calificaciones están fuera del alcance y no hay datos.
+- R03 "Anteriores" muestra viajes reales; empieza vacío.
+- Checkout: los datos de transferencia ya no muestran un número fijo; el celular del productor sale en el comprobante.
+- El texto de términos se actualizó: los datos ya se guardan en un servidor.
+- El carrito se vacía al ingresar o salir, para no mezclar cuentas.
+- Las pruebas E2E usan `@playwright/test` con el Chrome instalado, en el puerto 3187.

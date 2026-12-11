@@ -1,7 +1,7 @@
 import '../ui.js';
 import { aplicarTemaProductor, panelDeRol } from '../ui.js';
 import { pasosProgreso, toast, modal, esc } from '../componentes.js';
-import { registrarUsuario, buscarUsuario } from '../estado.js';
+import { solicitarCodigo, registrar, nombreCorto } from '../sesion.js';
 import { validar, validarEnLinea, errorCelular, soloDigitos, ponerError } from '../validacion.js';
 
 const $ = (id) => document.getElementById(id);
@@ -15,13 +15,16 @@ const campo = (id) => $(id).closest('.campo');
 
 /* ---- Reglas de cada campo ---------------------------------------------- */
 const errorNombre = (v) => (v.length < 3 ? 'Escribe tu nombre completo' : '');
-const errorCel = (v) => errorCelular(v) || (buscarUsuario({ celular: v }) ? 'Este celular ya tiene cuenta. Inicia sesión.' : '');
+const errorCel = errorCelular;
 const errorUbic = (v) => (!v ? (rolElegido() === 'productor' ? 'Escribe el municipio de donde sales' : 'Escribe tu barrio y ciudad') : '');
+const errorCodigo = (v) => (/^\d{4}$/.test(v) ? '' : 'Escribe los 4 números del código');
 const errorTerminos = (v) => (v ? '' : 'Debes aceptar los términos para crear tu cuenta');
 validarEnLinea(campo('nombre'), errorNombre);
 validarEnLinea(campo('celular'), errorCel);
 validarEnLinea(campo('ubicacion'), errorUbic);
 validarEnLinea(campo('terminos'), errorTerminos);
+validarEnLinea(campo('codigo'), errorCodigo);
+$('codigo').addEventListener('input', (e) => { e.target.value = soloDigitos(e.target.value).slice(0, 4); });
 $('celular').addEventListener('input', (e) => { e.target.value = soloDigitos(e.target.value).slice(0, 10); });
 
 /* ---- Rol: ajusta textos y activa el tema productor --------------------- */
@@ -73,25 +76,45 @@ function validarPaso() {
     if (mal) { $(mal).focus(); return false; }
     return true;
   }
+  if (!validar(campo('codigo'), errorCodigo)) { $('codigo').focus(); return false; }
   if (!validar(campo('terminos'), errorTerminos)) { $('terminos').focus(); return false; }
   return true;
 }
 
-$('form-registro').addEventListener('submit', (e) => {
+$('form-registro').addEventListener('submit', async (e) => {
   e.preventDefault();
   if (!validarPaso()) return;
-  if (paso < 2) { paso += 1; return pintar(); }
-  const u = registrarUsuario({ rol: rolElegido(), nombre: $('nombre').value, celular: $('celular').value, ubicacion: $('ubicacion').value.trim(), finca: $('finca').value.trim() });
-  $('btn-siguiente').disabled = true;
-  toast(`¡Cuenta creada! Bienvenido, ${u.corto}`, 'exito');
-  setTimeout(() => { location.href = panelDeRol(u.rol); }, 1200);
+  const boton = $('btn-siguiente');
+  const celular = $('celular').value;
+  boton.disabled = true;
+  let creada = false;
+  try {
+    if (paso === 1) {
+      // Se pide el código al pasar a "Confirmar"; si el celular ya existe, se avisa aquí.
+      if ((await solicitarCodigo(celular)).registrado) {
+        ponerError(campo('celular'), 'Este celular ya tiene cuenta. Inicia sesión.');
+        return $('celular').focus();
+      }
+    }
+    if (paso < 2) { paso += 1; return pintar(); }
+    const u = await registrar({ rol: rolElegido(), nombre: $('nombre').value.trim(), celular, municipio: $('ubicacion').value.trim(), finca: $('finca').value.trim(), codigo: $('codigo').value });
+    creada = true;
+    toast(`¡Cuenta creada! Te damos la bienvenida, ${nombreCorto(u.nombre)}`, 'exito');
+    setTimeout(() => { location.href = panelDeRol(u.rol); }, 1200);
+    return;
+  } catch (err) {
+    if (err.campo === 'codigo') ponerError(campo('codigo'), err.message);
+    else toast(err.message, 'error');
+  } finally {
+    if (!creada) boton.disabled = false;
+  }
 });
 $('btn-anterior').addEventListener('click', () => { paso -= 1; pintar(); });
 $('btn-atras').addEventListener('click', () => { if (paso > 0) { paso -= 1; pintar(); } else if (document.referrer) history.back(); else location.href = 'bienvenida.html'; });
 
 $('ver-terminos').addEventListener('click', (e) => {
   e.preventDefault();
-  modal({ titulo: 'Términos y condiciones', texto: '<p>Este es un prototipo de demostración. No se guardan datos reales: todo vive en tu navegador y puedes borrarlo en cualquier momento desde el hub del prototipo.</p>', confirmar: 'Entendido', cancelar: '' });
+  modal({ titulo: 'Términos y condiciones', texto: '<p>Esta es una versión de demostración académica. Los datos que registres se guardan en un servidor de prueba y se borran cuando se reinicia. No escribas datos sensibles.</p>', confirmar: 'Entendido', cancelar: '' });
 });
 
 pintar();

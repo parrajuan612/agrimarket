@@ -1,11 +1,11 @@
 import '../ui.js';
-import { productosEnOferta, obtenerProductor, formatoHora, formatoLlegada } from '../estado.js';
+import { cargarOfertas, obtenerProductor } from '../estado.js';
 import { tarjetaDeProducto, hrefViaje } from '../vistas.js';
-import { icono, esc, insigniaEstado, estadoVacio, modal, urlPagina } from '../componentes.js';
+import { esc, insigniaEstado, estadoVacio, modal, urlPagina, cargarPantalla } from '../componentes.js';
 
 const $ = (id) => document.getElementById(id);
-const lista = productosEnOferta();
 
+function pintar(lista) {
 /* Agrupadas por camión */
 const grupos = new Map();
 lista.forEach(({ viaje, producto }) => { const g = grupos.get(viaje.id) ?? { viaje, productos: [] }; g.productos.push(producto); grupos.set(viaje.id, g); });
@@ -20,19 +20,9 @@ $('ofertas').innerHTML = grupos.size
     }).join('')
   : estadoVacio({ icono: 'oferta', titulo: 'Hoy no hay ofertas', texto: 'Cuando un productor liquide su sobrante lo verás aquí.', accion: { texto: 'Ver camiones', href: urlPagina('consumidor/viajes.html') } });
 
-/* Cuenta regresiva (hasta la hora de cierre de las liquidaciones activas) */
-const cierres = [...grupos.values()].map((g) => g.viaje.liquidacionHasta).filter(Boolean).map((x) => new Date(x));
-function pintarCuenta() {
-  const el = $('cuenta-regresiva');
-  if (!cierres.length) { el.textContent = ''; return; }
-  const hasta = new Date(Math.min(...cierres)), ms = hasta - new Date();
-  const hora = formatoHora(hasta.toISOString());
-  if (ms <= 0) { el.innerHTML = `${icono('reloj')}<span>Las ofertas de hoy están por terminar</span>`; return; }
-  const h = Math.floor(ms / 3600000), m = Math.floor((ms % 3600000) / 60000);
-  el.innerHTML = `${icono('reloj')}<span>Disponible hasta las <strong>${hora}</strong> · quedan ${h ? `${h} h ` : ''}${m} min</span>`;
 }
-pintarCuenta();
-setInterval(pintarCuenta, 60000);
+
+cargarPantalla([$('ofertas')], async () => pintar(await cargarOfertas()));
 
 $('que-significa').addEventListener('click', () => modal({
   titulo: 'Imperfecto pero 100% fresco',

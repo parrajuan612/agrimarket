@@ -17,7 +17,7 @@ export function crearApp(db, { demo = process.env.DEMO === '1' } = {}) {
   app.disable('x-powered-by');
   app.use(express.json({ limit: '20kb' }));
 
-  app.get('/api/salud', (req, res) => res.json({ ok: true }));
+  app.get('/api/salud', (req, res) => res.json({ ok: true, demo }));
   app.use('/api/auth', rutasAuth(db));
   app.use('/api/viajes', rutasViajes(db));
   app.use('/api/reservas', rutasReservas(db));

@@ -16,7 +16,7 @@ const FILAS = [
   ['P03', 'acceso', 'registro.html', 'Crear cuenta', 'Registro en 3 pasos con rol', 'RF01'],
   ['C01', 'consumidor', 'consumidor/panel.html', 'Panel principal', 'Camiones, ofertas y reservas activas', 'RF03'],
   ['C02', 'consumidor', 'consumidor/viajes.html', 'Catálogo de viajes', 'Filtros y lista de camiones', 'RF03'],
-  ['C03', 'consumidor', 'consumidor/viaje-detalle.html?id=v1', 'Detalle del camión', 'Productos, estado y reserva de kg', 'RF03 · HU02'],
+  ['C03', 'consumidor', 'consumidor/viaje-detalle.html?id=1', 'Detalle del camión', 'Productos, estado y reserva de kg', 'RF03 · HU02'],
   ['C04', 'consumidor', 'consumidor/carrito.html', 'Carrito', 'Agrupado por camión', 'RF03'],
   ['C05', 'consumidor', 'consumidor/checkout.html', 'Checkout', 'Entrega, pago y resumen', 'RF04'],
   ['C06', 'consumidor', 'consumidor/confirmacion.html', 'Confirmación', 'Comprobante con código QR', 'RF04 · HU02'],

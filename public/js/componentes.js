@@ -165,8 +165,11 @@ export function lineaTiempo(estado) {
       <span class="linea-tiempo__punto">${k < i ? icono('check', { clase: 'icono--sm' }) : icono(ic, { clase: 'icono--sm' })}</span>${t}</li>`).join('')}</ol>`;
 }
 
-/* ---- CodigoQR (simulado, determinista a partir del código) ------------- */
-export function codigoQR(codigo, N = 25) {
+/* ---- CodigoQR: imagen del servidor; sin ella, un dibujo de muestra (guía de estilos) */
+export function codigoQR(codigo, imagen = '', N = 25) {
+  if (imagen) return `<figure class="codigo-qr" data-component="CodigoQR">
+    <img class="codigo-qr__svg" src="${esc(imagen)}" alt="Código QR de la reserva ${esc(codigo)}" width="320" height="320">
+    <figcaption class="codigo-qr__codigo">${esc(codigo)}</figcaption></figure>`;
   let h = 2166136261;
   for (const c of codigo) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
   const rnd = () => ((h = (Math.imul(h, 1664525) + 1013904223) >>> 0) / 4294967296);
@@ -256,7 +259,7 @@ export function encabezado({ titulo, atras = true, accion = '' }) {
 
 /* ---- Toast ------------------------------------------------------------- */
 const ICONO_TOAST = { exito: 'check-circulo', error: 'error', info: 'info' };
-export function toast(mensaje, tipo = 'exito', ms = 4000) {
+export function toast(mensaje, tipo = 'exito', ms = 4000, accion) {
   let zona = document.querySelector('.toast-zona');
   if (!zona) {
     zona = document.createElement('div');
@@ -271,6 +274,14 @@ export function toast(mensaje, tipo = 'exito', ms = 4000) {
   t.innerHTML = `${icono(ICONO_TOAST[tipo])}<span>${esc(mensaje)}</span><button type="button" class="toast__cerrar" aria-label="Cerrar aviso">${icono('x')}</button>`;
   const cerrar = () => { t.classList.add('toast--sale'); setTimeout(() => t.remove(), 200); };
   t.querySelector('button').addEventListener('click', cerrar);
+  if (accion) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'btn btn--texto toast__accion';
+    b.textContent = accion.texto;
+    b.addEventListener('click', () => { t.remove(); accion.alPulsar(); });
+    t.querySelector('span').after(b);
+  }
   zona.append(t);
   setTimeout(cerrar, ms);
   return t;
@@ -291,4 +302,26 @@ export function modal({ titulo, texto, confirmar = 'Confirmar', cancelar = 'Canc
     document.body.append(d);
     d.showModal();
   });
+}
+
+
+/* ---- Cargando y error (SDD §9.3) --------------------------------------- */
+export const esqueleto = (n = 3) => `<div class="pila" role="status" data-component="Esqueleto"><span class="solo-lectores">Cargando…</span>${'<div class="tarjeta esqueleto" aria-hidden="true"></div>'.repeat(n)}</div>`;
+
+export function errorConReintento(contenedores, mensaje, reintentar) {
+  contenedores.forEach((el, i) => {
+    el.innerHTML = i ? '' : `<div class="aviso aviso--alerta" role="alert" data-component="ErrorCarga">${icono('alerta')}<span>${esc(mensaje)}</span></div>
+      <button type="button" class="btn btn--secundario" data-reintentar>Reintentar</button>`;
+  });
+  contenedores[0]?.querySelector('[data-reintentar]').addEventListener('click', reintentar);
+  toast(mensaje, 'error', 6000, { texto: 'Reintentar', alPulsar: reintentar });
+}
+
+/** Muestra el esqueleto mientras corre la tarea y el error con "Reintentar" si falla. */
+export async function cargarPantalla(contenedores, tarea) {
+  contenedores.forEach((el) => { el.innerHTML = esqueleto(); });
+  try { await tarea(); } catch (e) {
+    console.warn(e);
+    errorConReintento(contenedores, e.message, () => cargarPantalla(contenedores, tarea));
+  }
 }

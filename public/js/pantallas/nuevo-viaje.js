@@ -1,6 +1,6 @@
 import '../ui.js';
 import { sesion } from '../ui.js';
-import { CATALOGO, PUNTOS_ENCUENTRO, crearViaje, obtenerProductor } from '../estado.js';
+import { CATALOGO, PUNTOS_ENCUENTRO, crearViaje } from '../estado.js';
 import { icono, esc, cop, miles, kg, pasosProgreso, stepperCantidad, initStepper, toast, urlPagina } from '../componentes.js';
 import { ponerError, quitarError, validar, soloDigitos } from '../validacion.js';
 
@@ -13,7 +13,7 @@ const hoyISO = () => { const d = new Date(); return `${d.getFullYear()}-${String
 const estado = {
   paso: 0, sel: [], kg: {}, precio: {},
   dia: 'manana', fechaOtro: '', hora: 6,
-  origen: obtenerProductor(sesion.productorId).municipio || '', punto: PUNTOS_ENCUENTRO[0].id,
+  origen: sesion.ubicacion || '', punto: PUNTOS_ENCUENTRO[0].id,
 };
 const cat = (id) => CATALOGO.find((c) => c.id === id);
 
@@ -142,14 +142,32 @@ function validarPaso() {
   return true;
 }
 
-$('form-viaje').addEventListener('submit', (e) => {
+/** Lleva el error del servidor junto al campo que lo causó (HU01). */
+function errorDelServidor(e) {
+  const producto = /^productos\.(\d+)\.(kg|precio_kg)$/.exec(e.campo ?? '');
+  if (producto) {
+    ir(1);
+    const id = estado.sel[Number(producto[1])];
+    if (producto[2] === 'precio_kg') ponerError($(`pr-${id}`).closest('.campo'), e.message);
+    else mostrarError(`${cat(id).nombre}: ${e.message}`);
+    return;
+  }
+  if (e.campo === 'origen') ponerError($('origen').closest('.campo'), e.message);
+  mostrarError(e.message);
+}
+
+$('form-viaje').addEventListener('submit', async (e) => {
   e.preventDefault();
   if (!validarPaso()) return;
   if (estado.paso < 2) return ir(estado.paso + 1);
-  const r = crearViaje({ productos: estado.sel.map((id) => ({ id, kg: estado.kg[id], precio: estado.precio[id] })), fecha: fechaElegida().toISOString(), origen: estado.origen.trim(), puntoEntrega: estado.punto });
-  if (!r.ok) return mostrarError(r.mensaje);
   $('btn-siguiente').disabled = true;
-  toast('¡Tu viaje ya está publicado!', 'exito');
+  try {
+    await crearViaje({ productos: estado.sel.map((id) => ({ id, kg: estado.kg[id], precio: estado.precio[id] })), fecha: fechaElegida().toISOString(), origen: estado.origen.trim(), puntoEntrega: estado.punto });
+  } catch (err) {
+    $('btn-siguiente').disabled = false;
+    return errorDelServidor(err);
+  }
+  toast('¡Tu viaje fue publicado!', 'exito');
   setTimeout(() => { location.href = urlPagina('productor/mis-viajes.html'); }, 1200);
 });
 $('btn-anterior').addEventListener('click', () => ir(estado.paso - 1));

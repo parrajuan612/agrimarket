@@ -6,7 +6,7 @@ Proyecto de Análisis y Diseño de Sistemas · Universidad Iberoamericana · Doc
 
 ## Estado
 
-MVP en construcción (Sprint 3). Hoy el servidor entrega el prototipo v1, que todavía guarda sus datos en el navegador. La base de datos y la API llegan en las siguientes fases ([plan](docs/SDD.md)).
+MVP funcional (Sprint 3): el frontend consume una API REST y los datos se guardan en SQLite, así que lo que publica un productor lo ve cualquier comprador desde otro dispositivo. Pendiente: mejoras de usabilidad H1–H8, artefactos UX y despliegue ([plan](docs/SDD.md)).
 
 ## Cómo ejecutarlo
 
@@ -14,7 +14,7 @@ Requiere Node.js 20 o superior.
 
 ```bash
 npm install
-npm start        # http://localhost:3000
+DEMO=1 npm start # http://localhost:3000 (DEMO=1 permite reiniciar los datos)
 npm run seed     # borra los datos y recarga los de demostración
 ```
 
@@ -24,6 +24,7 @@ La base SQLite se crea en `data/agrimarket.db`; si está vacía, el servidor car
 
 ```bash
 npm test         # pruebas de la API (base en memoria)
+npm run e2e      # recorridos en el navegador (requiere Google Chrome)
 ```
 
 ## API

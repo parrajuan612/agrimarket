@@ -1,6 +1,6 @@
 import '../ui.js';
-import { carritoDetallado, actualizarCantidadCarrito, quitarDelCarrito, formatoLlegada } from '../estado.js';
-import { icono, insignia, insigniaEstado, esc, cop, kg, stepperCantidad, initStepper, estadoVacio, toast, urlPagina } from '../componentes.js';
+import { carritoDetallado, actualizarCantidadCarrito, quitarDelCarrito, formatoLlegada, cargarViajes } from '../estado.js';
+import { icono, insignia, insigniaEstado, esc, cop, kg, stepperCantidad, initStepper, estadoVacio, toast, urlPagina, cargarPantalla } from '../componentes.js';
 
 const cont = document.getElementById('carrito');
 
@@ -71,4 +71,4 @@ cont.addEventListener('click', (e) => {
   const b = e.target.closest('[data-quitar]'); if (!b) return;
   const li = b.closest('.item-carrito'); quitar(li.dataset.v, li.dataset.p);
 });
-pintar();
+cargarPantalla([cont], async () => { await cargarViajes(); pintar(); });

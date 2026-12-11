@@ -1,7 +1,7 @@
 import '../ui.js';
-import { obtenerViajes, obtenerProductor, liquidacionActiva } from '../estado.js';
+import { obtenerViajes, obtenerProductor, liquidacionActiva, cargarViajes } from '../estado.js';
 import { tarjetaDeViaje } from '../vistas.js';
-import { estadoVacio, esc } from '../componentes.js';
+import { estadoVacio, cargarPantalla } from '../componentes.js';
 
 const $ = (id) => document.getElementById(id);
 const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -24,7 +24,9 @@ $('q').value = q;
 
 $('filtros').innerHTML = FILTROS.map(([id, t]) => `<button type="button" class="chip" data-filtro="${id}" aria-pressed="${id === filtro}">${t}</button>`).join('');
 
+let cargado = false;
 function pintar() {
+  if (!cargado) return;
   const pred = FILTROS.find(([id]) => id === filtro)[2];
   const nq = norm(q);
   const lista = obtenerViajes().filter(pred).filter((v) => !nq || norm([obtenerProductor(v.productorId).nombre, v.origen, ...v.productos.map((p) => p.nombre)].join(' ')).includes(nq))
@@ -40,4 +42,4 @@ $('filtros').addEventListener('click', (e) => {
   pintar();
 });
 $('form-buscar').addEventListener('submit', (e) => { e.preventDefault(); q = $('q').value.trim(); pintar(); });
-pintar();
+cargarPantalla([$('lista')], async () => { await cargarViajes(); cargado = true; pintar(); });

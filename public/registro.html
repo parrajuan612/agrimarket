@@ -72,6 +72,11 @@
       <section data-paso="2" class="pila oculto" aria-labelledby="t-p3">
         <h1 id="t-p3">Revisa y crea tu cuenta</h1>
         <dl class="tarjeta resumen-registro" id="resumen-registro" data-component="ResumenRegistro"></dl>
+        <p class="aviso aviso--info"><svg class="icono" aria-hidden="true"><use href="assets/icons.svg#i-info"/></svg><span>Modo demo: tu código es <strong>1234</strong>.</span></p>
+        <div class="campo" data-component="CampoTexto">
+          <label class="campo__label" for="codigo">Código de 4 números</label>
+          <div class="campo__control"><input class="campo__input" id="codigo" name="codigo" inputmode="numeric" maxlength="4" autocomplete="one-time-code"></div>
+        </div>
         <div class="campo" data-component="CampoTexto">
           <label class="opcion" for="terminos">
             <input type="checkbox" id="terminos" name="terminos">
@@ -89,7 +94,7 @@
     <p class="texto-centro">¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a></p>
   </main>
 
-  <footer class="pie-version">Prototipo v1</footer>
+  <footer class="pie-version">AgriMarket · MVP v2</footer>
   <script type="module" src="js/pantallas/registro.js"></script>
 </body>
 </html>

@@ -1,8 +1,8 @@
-import '../ui.js';
-import { alternarWireframe } from '../ui.js';
+import { alternarWireframe, wireframeActivo } from '../ui.js';
 import { icono, esc, toast, modal } from '../componentes.js';
 import { GRUPOS, PANTALLAS } from '../pantallas-registro.js';
-import { reiniciar, iniciarSesion, obtenerSesion, wireframeActivo } from '../estado.js';
+import { api } from '../api.js';
+import { obtenerSesion, cargarSesion, ingresarDemo } from '../sesion.js';
 
 document.getElementById('grupos').innerHTML = GRUPOS.map((g) => {
   const lista = PANTALLAS.filter((p) => p.grupo === g.id && p.id !== 'P00');
@@ -28,18 +28,25 @@ const pintarSesion = () => {
     ? `${icono('check-circulo', { clase: 'icono--sm' })} Sesión: <strong>${esc(s.nombre)}</strong> (${s.rol})`
     : `${icono('info', { clase: 'icono--sm' })} Sin sesión iniciada`;
 };
-pintarSesion();
-document.querySelectorAll('[data-entrar]').forEach((b) => b.addEventListener('click', () => {
-  const u = iniciarSesion(b.dataset.entrar);
-  pintarSesion();
-  toast(`Entraste como ${u.nombre}`, 'info');
+cargarSesion().then(pintarSesion).catch(pintarSesion);
+document.querySelectorAll('[data-entrar]').forEach((b) => b.addEventListener('click', async () => {
+  try {
+    const u = await ingresarDemo(b.dataset.entrar);
+    pintarSesion();
+    toast(`Entraste como ${u.nombre}`, 'info');
+  } catch (e) { toast(e.message, 'error'); }
 }));
 
-/* Reiniciar datos de prueba */
-document.getElementById('btn-reiniciar').addEventListener('click', async () => {
-  const ok = await modal({ titulo: '¿Reiniciar datos de prueba?', texto: '<p>Se borran la sesión, el carrito, las reservas y los viajes creados. Vuelven los datos de ejemplo.</p>', confirmar: 'Sí, reiniciar', peligro: true });
+/* Reiniciar datos de prueba: solo si el servidor está en modo demo */
+const reiniciar = document.getElementById('btn-reiniciar');
+api.get('/salud').then(({ demo }) => reiniciar.classList.toggle('oculto', !demo)).catch(() => {});
+reiniciar.addEventListener('click', async () => {
+  const ok = await modal({ titulo: '¿Reiniciar datos de prueba?', texto: '<p>Se borran las cuentas nuevas, las reservas y los viajes creados, <strong>para todas las personas</strong>. Vuelven los datos de ejemplo.</p>', confirmar: 'Sí, reiniciar', peligro: true });
   if (!ok) return;
-  reiniciar();
-  pintarSesion();
-  toast('Datos de prueba restaurados', 'exito');
+  try {
+    await api.post('/demo/reiniciar');
+    toast('Datos de prueba restaurados', 'exito');
+    await cargarSesion();
+    pintarSesion();
+  } catch (e) { toast(e.message, 'error'); }
 });

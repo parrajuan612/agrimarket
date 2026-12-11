@@ -1,13 +1,15 @@
 import '../ui.js';
-import { obtenerReserva, misReservas, obtenerViaje, obtenerProductor, formatoLlegada, formatoFecha, formatoHora } from '../estado.js';
+import { obtenerReserva, misReservas, obtenerViaje, obtenerProductor, formatoLlegada, formatoFecha, formatoHora, cargarMisReservas } from '../estado.js';
 import { lugarEntrega, nombrePago, insigniaReserva } from '../vistas.js';
-import { icono, esc, cop, kg, codigoQR, estadoVacio, urlPagina } from '../componentes.js';
+import { icono, esc, cop, kg, codigoQR, estadoVacio, urlPagina, cargarPantalla } from '../componentes.js';
 
 const cont = document.getElementById('confirmacion');
 const params = new URLSearchParams(location.search);
 const nueva = params.get('nueva') === '1';
+
+function pintar() {
 let reservas = (params.get('codigos') || '').split(',').map((c) => obtenerReserva(c.trim())).filter(Boolean);
-if (!reservas.length) reservas = misReservas().slice(-1);
+if (!reservas.length) reservas = misReservas().slice(0, 1);
 
 if (!reservas.length) {
   cont.innerHTML = `<h1 class="solo-lectores">Sin reserva</h1>${estadoVacio({ icono: 'lista', titulo: 'No encontramos esa reserva', texto: 'Revisa tus reservas para ver el código y el QR.', accion: { texto: 'Ver mis reservas', href: urlPagina('consumidor/reservas.html') } })}`;
@@ -18,7 +20,7 @@ if (!reservas.length) {
     return `<article class="tarjeta recibo pila" aria-labelledby="r-${r.codigo}" data-component="Recibo">
       ${nueva ? `<p class="aviso aviso--exito">${icono('check-circulo')}<span><strong>${esc(p.corto)}</strong> ya recibió tu pedido y lo separará.</span></p>` : ''}
       <div class="fila fila--entre fila--envolver"><h2 id="r-${r.codigo}">Camión de ${esc(p.nombre)}</h2>${insigniaReserva(r.estado)}</div>
-      ${codigoQR(r.codigo)}
+      ${codigoQR(r.codigo, r.qr)}
       <p class="texto-xs texto-suave texto-centro">Muestra este código al recoger tu pedido.</p>
       <div class="tabla-scroll"><table class="tabla"><caption class="solo-lectores">Productos de la reserva ${esc(r.codigo)}</caption>
         <thead><tr><th scope="col">Producto</th><th scope="col" class="num">Kilos</th><th scope="col" class="num">Precio/kg</th><th scope="col" class="num">Total</th></tr></thead>
@@ -46,3 +48,7 @@ if (!reservas.length) {
       <a class="btn btn--secundario btn--bloque" href="${urlPagina('consumidor/viajes.html')}">Seguir comprando</a>
     </div>`;
 }
+
+}
+
+cargarPantalla([cont], async () => { await cargarMisReservas(); pintar(); });

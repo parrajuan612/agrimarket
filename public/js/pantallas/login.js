@@ -1,14 +1,13 @@
 import '../ui.js';
 import { panelDeRol } from '../ui.js';
 import { toast, urlPagina, esc } from '../componentes.js';
-import { buscarUsuario, iniciarSesion } from '../estado.js';
+import { solicitarCodigo, ingresar, ingresarDemo } from '../sesion.js';
 import { validar, validarEnLinea, ponerError, quitarError, errorCelular, esCorreo, soloDigitos } from '../validacion.js';
 
 const $ = (id) => document.getElementById(id);
 
 /* ---- Redirección según rol (respeta ?next= si corresponde al rol) ------- */
-function entrar(usuario) {
-  const u = iniciarSesion(usuario);
+function entrar(u) {
   const next = new URLSearchParams(location.search).get('next') || '';
   const carpeta = u.rol === 'productor' ? 'productor/' : 'consumidor/';
   const destino = next.startsWith(carpeta) && !next.includes('..') ? urlPagina(next) : panelDeRol(u.rol);
@@ -41,21 +40,30 @@ const inputCelular = $('celular');
 inputCelular.addEventListener('input', () => { inputCelular.value = soloDigitos(inputCelular.value).slice(0, 10); });
 validarEnLinea(campoCelular, errorCelular);
 
-let usuarioPendiente = null;
+/* ---- Pedir el código (celular o correo) --------------------------------- */
+let destino = null;
+async function pedirCodigo({ valor, campo, input, formulario, mensaje, noExiste }) {
+  const boton = formulario.querySelector('[type=submit]');
+  boton.disabled = true;
+  try {
+    const { registrado } = await solicitarCodigo(valor);
+    if (!registrado) { ponerError(campo, noExiste); input.focus(); return; }
+  } catch (e) { ponerError(campo, e.message); input.focus(); return; } finally { boton.disabled = false; }
+  destino = valor;
+  $('otp-mensaje').innerHTML = `${mensaje} <span class="texto-suave">(Modo demo: tu código es 1234)</span>`;
+  $('panel-celular').classList.add('oculto');
+  $('panel-correo').classList.add('oculto');
+  $('form-otp').classList.remove('oculto');
+  $('otp-1').focus();
+}
+
 $('form-celular').addEventListener('submit', (e) => {
   e.preventDefault();
   if (!validar(campoCelular, errorCelular)) return inputCelular.focus();
-  const u = buscarUsuario({ celular: inputCelular.value });
-  if (!u) {
-    ponerError(campoCelular, 'No encontramos una cuenta con este celular. Usa el enlace “Regístrate” para crearla.');
-    return inputCelular.focus();
-  }
-  usuarioPendiente = u;
   const n = inputCelular.value;
-  $('otp-mensaje').innerHTML = `Enviamos un código al <strong>+57 ${esc(n.slice(0, 3))} ${esc(n.slice(3, 6))} ${esc(n.slice(6))}</strong>. <span class="texto-suave">(Demo: usa 1234 o cualquier código)</span>`;
-  $('form-celular').classList.add('oculto');
-  $('form-otp').classList.remove('oculto');
-  $('otp-1').focus();
+  pedirCodigo({ valor: n, campo: campoCelular, input: inputCelular, formulario: e.currentTarget,
+    mensaje: `Enviamos un código al <strong>+57 ${esc(n.slice(0, 3))} ${esc(n.slice(3, 6))} ${esc(n.slice(6))}</strong>.`,
+    noExiste: 'No encontramos una cuenta con este celular. Usa el enlace “Regístrate” para crearla.' });
 });
 
 /* ---- OTP ---------------------------------------------------------------- */
@@ -85,32 +93,35 @@ $('form-otp').addEventListener('submit', (e) => {
     return casillas.find((c) => !c.value).focus();
   }
   quitarError(campoOtp);
-  entrar(usuarioPendiente);
+  ingresar(destino, casillas.map((c) => c.value).join('')).then(entrar).catch((err) => {
+    casillas.forEach((c) => { c.value = ''; });
+    ponerError(campoOtp, err.message);
+    casillas[0].focus();
+  });
 });
-$('cambiar-numero').addEventListener('click', () => {
+function volverAlInicio() {
   casillas.forEach((c) => { c.value = ''; });
   quitarError(campoOtp);
   $('form-otp').classList.add('oculto');
-  $('form-celular').classList.remove('oculto');
-  inputCelular.focus();
-});
+  const activa = tabs.find((t) => t.getAttribute('aria-selected') === 'true');
+  elegirTab(activa);
+}
+$('cambiar-numero').addEventListener('click', () => { volverAlInicio(); inputCelular.focus(); });
+tabs.forEach((t) => t.addEventListener('click', () => $('form-otp').classList.add('oculto')));
 
 /* ---- Correo ------------------------------------------------------------- */
 const campoCorreo = $('correo').closest('.campo');
-const campoClave = $('clave').closest('.campo');
 const errorCorreo = (v) => (!v ? 'Escribe tu correo' : !esCorreo(v) ? 'Revisa el correo: falta el @ o el dominio (ej. nombre@correo.com)' : '');
-const errorClave = (v) => (!v ? 'Escribe tu contraseña' : v.length < 4 ? 'La contraseña tiene mínimo 4 caracteres' : '');
 validarEnLinea(campoCorreo, errorCorreo);
-validarEnLinea(campoClave, errorClave);
 $('form-correo').addEventListener('submit', (e) => {
   e.preventDefault();
-  const okC = validar(campoCorreo, errorCorreo), okP = validar(campoClave, errorClave);
-  if (!okC) return $('correo').focus();
-  if (!okP) return $('clave').focus();
-  const u = buscarUsuario({ correo: $('correo').value });
-  if (!u) { ponerError(campoCorreo, 'No encontramos una cuenta con este correo'); return $('correo').focus(); }
-  entrar(u);
+  if (!validar(campoCorreo, errorCorreo)) return $('correo').focus();
+  const correo = $('correo').value.trim().toLowerCase();
+  pedirCodigo({ valor: correo, campo: campoCorreo, input: $('correo'), formulario: e.currentTarget,
+    mensaje: `Enviamos un código a <strong>${esc(correo)}</strong>.`, noExiste: 'No encontramos una cuenta con este correo' });
 });
 
 /* ---- Acceso rápido de demostración -------------------------------------- */
-document.querySelectorAll('[data-demo]').forEach((b) => b.addEventListener('click', () => entrar(b.dataset.demo)));
+document.querySelectorAll('[data-demo]').forEach((b) => b.addEventListener('click', () => {
+  ingresarDemo(b.dataset.demo).then(entrar).catch((e) => toast(e.message, 'error'));
+}));

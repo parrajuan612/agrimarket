@@ -1,7 +1,7 @@
 import '../ui.js';
-import { obtenerViaje, obtenerProductor, obtenerCarrito, agregarAlCarrito, contarCarrito, disponible, totalesViaje, formatoLlegada, PUNTOS_ENCUENTRO } from '../estado.js';
+import { obtenerViaje, obtenerProductor, obtenerCarrito, agregarAlCarrito, contarCarrito, disponible, totalesViaje, formatoLlegada, PUNTOS_ENCUENTRO, cargarViaje } from '../estado.js';
 import { datosProducto } from '../vistas.js';
-import { tarjetaProducto, icono, insignia, esc, kg, stepperCantidad, initStepper, lineaTiempo, barraProgreso, estadoVacio, toast, urlPagina } from '../componentes.js';
+import { tarjetaProducto, icono, insignia, esc, kg, stepperCantidad, initStepper, lineaTiempo, barraProgreso, estadoVacio, toast, urlPagina, cargarPantalla } from '../componentes.js';
 
 const id = new URLSearchParams(location.search).get('id');
 const cont = document.getElementById('detalle');
@@ -16,7 +16,6 @@ function pintar(foco) {
   const p = obtenerProductor(v.productorId), t = totalesViaje(v);
   const punto = PUNTOS_ENCUENTRO.find((x) => x.id === v.puntoEntrega) ?? PUNTOS_ENCUENTRO[0];
   const enCarrito = (pid) => obtenerCarrito().find((l) => l.viajeId === v.id && l.productoId === pid)?.kg ?? 0;
-  const calif = p.resenas ? `${icono('estrella', { clase: 'icono--sm' })}<span>${String(p.calificacion).replace('.', ',')} · ${p.resenas} reseñas</span>` : '<span class="texto-suave">Productor nuevo, sin calificaciones</span>';
 
   cont.innerHTML = `
     <section class="tarjeta cabecera-productor" aria-labelledby="t-prod" data-component="CabeceraProductor">
@@ -24,7 +23,7 @@ function pintar(foco) {
       <div class="cabecera-productor__datos">
         <h1 id="t-prod">${esc(p.nombre)}</h1>
         <p class="texto-suave">${esc(p.finca)}</p>
-        <div class="fila fila--envolver">${p.verificado ? insignia('verificado') : ''}<span class="fila">${icono('ubicacion', { clase: 'icono--sm' })}${esc(p.municipio)}</span><span class="fila">${calif}</span></div>
+        <div class="fila fila--envolver">${p.verificado ? insignia('verificado') : ''}<span class="fila">${icono('ubicacion', { clase: 'icono--sm' })}${esc(p.municipio)}</span></div>
       </div></section>
 
     <section class="tarjeta pila" aria-labelledby="t-estado" data-component="EstadoViaje">
@@ -61,4 +60,4 @@ cont.addEventListener('click', (e) => {
   toast('Agregado al carrito', 'exito');
   pintar(pid);
 });
-pintar();
+cargarPantalla([cont], async () => { await cargarViaje(id); pintar(); });

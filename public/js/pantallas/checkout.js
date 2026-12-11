@@ -1,16 +1,16 @@
 import '../ui.js';
-import { carritoDetallado, confirmarReserva, PUNTOS_ENCUENTRO, DOMICILIO } from '../estado.js';
-import { DATOS_PAGO } from '../datos.js';
+import { carritoDetallado, confirmarReserva, PUNTOS_ENCUENTRO, DOMICILIO, cargarViajes } from '../estado.js';
+import { DATOS_PAGO } from '../productos.js';
 import { hrefConfirmacion } from '../vistas.js';
-import { icono, esc, cop, kg, pasosProgreso, estadoVacio, toast, urlPagina } from '../componentes.js';
+import { icono, esc, cop, kg, pasosProgreso, estadoVacio, toast, urlPagina, cargarPantalla } from '../componentes.js';
 
 const cont = document.getElementById('checkout');
 const pasosEl = document.getElementById('pasos-checkout');
-const d0 = carritoDetallado();
 let entrega = null; // { tipo: 'punto'|'domicilio', punto? }
 let pago = null;    // 'contra-entrega' | 'transferencia'
 
-if (!d0.grupos.length) {
+function iniciar() {
+if (!carritoDetallado().grupos.length) {
   pasosEl.remove();
   cont.innerHTML = estadoVacio({ icono: 'carrito', titulo: 'Tu carrito está vacío', texto: 'Agrega kilos de un camión antes de confirmar.', accion: { texto: 'Ver camiones', href: urlPagina('consumidor/viajes.html') } });
 } else {
@@ -50,15 +50,29 @@ if (!d0.grupos.length) {
   };
   const refrescar = () => { pintarPasos(); pintarResumen(); };
 
-  cont.addEventListener('change', (e) => {
+  cont.onchange = (e) => {
     if (e.target.name === 'entrega') entrega = e.target.value === 'domicilio' ? { tipo: 'domicilio' } : { tipo: 'punto', punto: e.target.value };
     if (e.target.name === 'pago') { pago = e.target.value; document.getElementById('datos-transferencia').classList.toggle('oculto', pago !== 'transferencia'); }
     refrescar();
-  });
-  document.getElementById('confirmar').addEventListener('click', () => {
-    const r = confirmarReserva({ entrega: { ...entrega, costo: entrega.tipo === 'domicilio' ? DOMICILIO.costo : 0 }, pago });
-    if (!r.ok) return toast(r.mensaje, 'error');
-    location.href = hrefConfirmacion(r.reservas.map((x) => x.codigo), true);
+  };
+  document.getElementById('confirmar').addEventListener('click', async (e) => {
+    const boton = e.currentTarget;
+    boton.disabled = true;
+    boton.textContent = 'Reservando…';
+    const { creadas, errores } = await confirmarReserva({ entrega, pago });
+    if (!errores.length) { location.href = hrefConfirmacion(creadas, true); return; }
+    errores.forEach((m) => toast(m, 'error', 6000));
+    if (creadas.length) {
+      toast('Reservamos lo demás. Lo que faltó sigue en tu carrito.', 'info', 6000);
+      setTimeout(() => { location.href = hrefConfirmacion(creadas, true); }, 3500);
+      return;
+    }
+    boton.textContent = 'Confirmar reserva';
+    await cargarViajes().catch(() => {});
+    refrescar();
   });
   refrescar();
 }
+}
+
+cargarPantalla([cont], async () => { await cargarViajes(); iniciar(); });

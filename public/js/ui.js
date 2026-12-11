@@ -8,8 +8,14 @@
    · conecta los botones "Atrás" y el contador del carrito
    Uso en el <body>:  data-rol="publico | consumidor | productor"
    ========================================================================== */
-import { obtenerSesion, cerrarSesion, contarCarrito, fijarWireframe, wireframeActivo } from './estado.js';
-import { navInferior, urlPagina } from './componentes.js';
+import { obtenerSesion, cargarSesion, cerrarSesion } from './sesion.js';
+import { contarCarrito } from './carrito.js';
+import { navInferior, urlPagina, errorConReintento } from './componentes.js';
+
+/* El modo wireframe es una preferencia visual y se guarda aparte. */
+const CLAVE_WF = 'agm_wireframe';
+export const wireframeActivo = () => { try { return localStorage.getItem(CLAVE_WF) === '1'; } catch { return false; } };
+function fijarWireframe(on) { try { on ? localStorage.setItem(CLAVE_WF, '1') : localStorage.removeItem(CLAVE_WF); } catch { /* sin almacenamiento */ } }
 
 export const rolDePagina = () => document.body.dataset.rol || 'publico';
 export const panelDeRol = (rol) => urlPagina(rol === 'productor' ? 'productor/panel.html' : 'consumidor/panel.html');
@@ -43,7 +49,7 @@ export function exigirSesion(rol) {
   if (rol !== 'publico' && s.rol !== rol) { redirigiendo = true; location.replace(panelDeRol(s.rol)); return null; }
   return s;
 }
-export function salir() { cerrarSesion(); irA('bienvenida.html'); }
+export async function salir() { await cerrarSesion(); irA('bienvenida.html'); }
 
 /* ---- Contador del carrito ---------------------------------------------- */
 export function actualizarContadorCarrito() {
@@ -52,12 +58,17 @@ export function actualizarContadorCarrito() {
 }
 
 /* ---- Inicio de página -------------------------------------------------- */
-export function iniciarPagina() {
+export async function iniciarPagina() {
   leerParametroWireframe();
   aplicarWireframe();
   const rol = rolDePagina();
   let sesion = null;
   if (rol !== 'publico') {
+    try { await cargarSesion(); } catch (e) {
+      errorConReintento([document.getElementById('contenido')], e.message, () => location.reload());
+      redirigiendo = true;
+      return null;
+    }
     sesion = exigirSesion(rol);
     if (!sesion) return null;
   }
@@ -80,6 +91,6 @@ export function iniciarPagina() {
   return sesion;
 }
 
-export const sesion = iniciarPagina();
+export const sesion = await iniciarPagina();
 /* Mientras se redirige, detiene la carga de la pantalla (los scripts que importan este módulo esperan aquí). */
 if (redirigiendo) await new Promise(() => {});

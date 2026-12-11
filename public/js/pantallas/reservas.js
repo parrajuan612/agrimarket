@@ -1,11 +1,12 @@
 import '../ui.js';
-import { misReservas, reservaActiva, cancelarReserva, obtenerViaje, obtenerProductor, minutosParaLlegar, obtenerSesion } from '../estado.js';
+import { misReservas, reservaActiva, cancelarReserva, obtenerViaje, obtenerProductor, minutosParaLlegar, obtenerSesion, cargarMisReservas, reservaCancelable } from '../estado.js';
 import { resumenReserva, hrefConfirmacion } from '../vistas.js';
-import { icono, esc, estadoVacio, toast, modal, urlPagina } from '../componentes.js';
+import { icono, esc, estadoVacio, toast, modal, urlPagina, cargarPantalla } from '../componentes.js';
 
 const $ = (id) => document.getElementById(id);
 const tabs = [$('tab-activas'), $('tab-historial')];
 let vista = 'activas';
+let cargado = false;
 
 function seguimiento(r) {
   if (!reservaActiva(r)) return '';
@@ -17,12 +18,13 @@ function seguimiento(r) {
 }
 
 function pintar() {
+  if (!cargado) return;
   const todas = misReservas().sort((a, b) => new Date(b.creada) - new Date(a.creada));
   const lista = todas.filter((r) => (vista === 'activas') === reservaActiva(r));
   $('lista-reservas').innerHTML = lista.length
     ? `<div class="rejilla rejilla--auto">${lista.map((r) => resumenReserva(r, {
         seguimiento: seguimiento(r),
-        acciones: `<a class="btn btn--secundario" href="${hrefConfirmacion(r.codigo)}">${icono('qr', { clase: 'icono--sm' })}Ver QR</a>${reservaActiva(r) ? `<button type="button" class="btn btn--texto" data-cancelar="${r.codigo}">Cancelar reserva</button>` : ''}`,
+        acciones: `<a class="btn btn--secundario" href="${hrefConfirmacion(r.codigo)}">${icono('qr', { clase: 'icono--sm' })}Ver QR</a>${reservaCancelable(r) ? `<button type="button" class="btn btn--texto" data-cancelar="${r.codigo}">Cancelar reserva</button>` : ''}`,
       })).join('')}</div>`
     : (vista === 'activas'
       ? estadoVacio({ icono: 'lista', titulo: 'No tienes reservas activas', texto: 'Reserva kilos de un camión y aparecerán aquí.', accion: { texto: 'Ver camiones', href: urlPagina('consumidor/viajes.html') } })
@@ -46,9 +48,11 @@ $('lista-reservas').addEventListener('click', async (e) => {
   const codigo = b.dataset.cancelar;
   const ok = await modal({ titulo: '¿Cancelar esta reserva?', texto: `<p>Se cancela la reserva <strong>${esc(codigo)}</strong> y los kilos vuelven al camión para otros compradores.</p>`, confirmar: 'Sí, cancelar', cancelar: 'No, mantenerla', peligro: true });
   if (!ok) return;
-  const r = cancelarReserva(codigo);
-  toast(r.ok ? 'Reserva cancelada. Los kilos volvieron al camión.' : r.mensaje, r.ok ? 'info' : 'error');
-  pintar();
+  try {
+    await cancelarReserva(codigo);
+    toast('Reserva cancelada. Los kilos volvieron al camión.', 'info');
+  } catch (err) { toast(err.message, 'error'); }
+  await cargar();
 });
 
 /* Perfil */
@@ -57,4 +61,7 @@ if (s) {
   $('perfil-avatar').textContent = s.nombre.split(/\s+/).map((x) => x[0]).slice(0, 2).join('').toUpperCase();
   $('perfil-datos').textContent = [s.nombre, s.ubicacion].filter(Boolean).join(' · ');
 }
-pintar();
+function cargar() {
+  return cargarPantalla([$('lista-reservas')], async () => { await cargarMisReservas(); cargado = true; pintar(); });
+}
+cargar();

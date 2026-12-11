@@ -1,17 +1,17 @@
 import '../ui.js';
-import { sesion } from '../ui.js';
-import { viajesActivosDe, reservasDeViaje, marcarSeparado, marcarLlegado, totalesViaje, disponible, obtenerHistorial, formatoLlegada, formatoFecha, pedidosPorSeparar, PUNTOS_ENCUENTRO } from '../estado.js';
-import { icono, esc, cop, kg, insigniaEstado, barraProgreso, estadoVacio, toast, modal, urlPagina } from '../componentes.js';
+import { viajesActivosDe, viajesDeProductor, viajeActivo, reservasDeViaje, cambiarEstadoPedido, marcarLlegado, totalesViaje, disponible, formatoLlegada, formatoFecha, pedidosPorSeparar, cargarMisViajes, PUNTOS_ENCUENTRO } from '../estado.js';
+import { icono, esc, cop, kg, insigniaEstado, barraProgreso, estadoVacio, toast, modal, urlPagina, cargarPantalla } from '../componentes.js';
 import { insigniaReserva } from '../vistas.js';
 
 const cont = document.getElementById('viajes');
-const pid = sesion.productorId;
 
 const tarjetaPedido = (r) => `<li class="pedido ${r.separado ? 'pedido--separado' : ''}" data-codigo="${r.codigo}" data-component="PedidoSeparar">
   <div class="pedido__datos"><strong>${esc(r.cliente)}</strong><span class="pedido__codigo">${esc(r.codigo)}</span>
     <ul class="pedido__items">${r.items.map((i) => `<li>${esc(i.nombre)} · ${kg(i.kg)}</li>`).join('')}</ul>
     <span class="texto-xs texto-suave">${r.entrega.tipo === 'domicilio' ? 'Domicilio' : esc((PUNTOS_ENCUENTRO.find((p) => p.id === r.entrega.punto) ?? {}).nombre ?? '')} · ${r.pago === 'transferencia' ? 'Transferencia' : 'Contra entrega'}</span></div>
-  <label class="opcion pedido__check"><input type="checkbox" data-separar="${r.codigo}" ${r.separado ? 'checked' : ''}><span>Separado ✓</span></label></li>`;
+  ${r.estado === 'Entregada' ? insigniaReserva(r.estado) : `<div class="pila pila--sm">
+    <label class="opcion pedido__check"><input type="checkbox" data-separar="${r.codigo}" ${r.separado ? 'checked disabled' : ''}><span>Separado ✓</span></label>
+    <button type="button" class="btn btn--secundario" data-entregar="${r.codigo}">Marcar entregado</button></div>`}</li>`;
 
 function seccionViaje(v) {
   const t = totalesViaje(v), pedidos = reservasDeViaje(v.id), porSeparar = pedidosPorSeparar(v.id).length;
@@ -33,7 +33,9 @@ function seccionViaje(v) {
 }
 
 function pintar() {
-  const activos = viajesActivosDe(pid), hist = pid === 'p1' ? obtenerHistorial().sort((a, b) => new Date(b.fecha) - new Date(a.fecha)) : [];
+  const activos = viajesActivosDe();
+  const hist = viajesDeProductor().filter((v) => !viajeActivo(v)).reverse().map((v) => ({
+    fecha: v.llegada, ...totalesViaje(v), ingresos: reservasDeViaje(v.id).reduce((a, r) => a + r.total, 0) }));
   cont.innerHTML = `
     <section class="pila" aria-labelledby="t-activo"><h2 id="t-activo">Viaje activo</h2>
       ${activos.length ? activos.map(seccionViaje).join('') : `<div class="tarjeta">${estadoVacio({ icono: 'camion', titulo: 'No tienes un viaje activo', texto: 'Publica la carga de tu próximo camión.', accion: { texto: 'Publicar mi viaje', href: urlPagina('productor/nuevo-viaje.html') } })}</div>`}
@@ -41,31 +43,46 @@ function pintar() {
     <section class="pila" aria-labelledby="t-ant"><h2 id="t-ant">Anteriores</h2>
       ${hist.length ? `<div class="tarjeta"><div class="tabla-scroll"><table class="tabla"><caption class="solo-lectores">Viajes anteriores</caption>
         <thead><tr><th scope="col">Fecha</th><th scope="col" class="num">Kilos</th><th scope="col" class="num">Ingresos</th></tr></thead>
-        <tbody>${hist.map((h) => `<tr><th scope="row">${formatoFecha(h.fecha)}</th><td class="num">${h.kgTotal - h.kgSinVender} de ${h.kgTotal}</td><td class="num">${cop(h.ingresos)}</td></tr>`).join('')}</tbody></table></div></div>`
+        <tbody>${hist.map((h) => `<tr><th scope="row">${formatoFecha(h.fecha)}</th><td class="num">${h.vendidos} de ${h.totales}</td><td class="num">${cop(h.ingresos)}</td></tr>`).join('')}</tbody></table></div></div>`
         : '<p class="texto-suave">Todavía no tienes viajes anteriores.</p>'}
     </section>`;
 }
 
+const buscarPedido = (codigo) => viajesDeProductor().flatMap((v) => reservasDeViaje(v.id)).find((r) => r.codigo === codigo);
+
+/** Cambia el estado de un pedido y vuelve a dibujar. */
+async function avanzar(codigo, estado, mensaje) {
+  try {
+    await cambiarEstadoPedido(buscarPedido(codigo), estado);
+    toast(mensaje, 'info', 2000);
+  } catch (err) { toast(err.message, 'error'); }
+  pintar();
+}
+
 cont.addEventListener('change', (e) => {
-  const c = e.target.closest('[data-separar]'); if (!c) return;
-  const r = marcarSeparado(c.dataset.separar, c.checked);
-  if (!r.ok) return;
-  const li = c.closest('.pedido'); li.classList.toggle('pedido--separado', c.checked);
-  const v = c.closest('[data-viaje]').dataset.viaje, n = pedidosPorSeparar(v).length;
-  cont.querySelector(`[data-por-separar="${v}"]`).textContent = `${n} por separar`;
-  toast(c.checked ? 'Pedido separado' : 'Pedido marcado como pendiente', 'info', 2000);
+  const c = e.target.closest('[data-separar]');
+  if (c) { c.disabled = true; avanzar(c.dataset.separar, 'separada', 'Pedido separado'); }
 });
 
 cont.addEventListener('click', async (e) => {
+  const entregar = e.target.closest('[data-entregar]');
+  if (entregar) { entregar.disabled = true; await avanzar(entregar.dataset.entregar, 'entregada', 'Pedido entregado'); return; }
   const b = e.target.closest('[data-llegado]'); if (!b) return;
   const ok = await modal({ titulo: '¿Ya llegó tu camión?', texto: '<p>Los compradores verán que ya llegaste y podrán recoger sus pedidos.</p>', confirmar: 'Sí, ya llegué', cancelar: 'Todavía no' });
   if (!ok) return;
-  marcarLlegado(b.dataset.llegado);
-  toast('¡Listo! Marcaste tu camión como llegado', 'exito');
-  pintar();
+  b.disabled = true;
+  try {
+    await marcarLlegado(b.dataset.llegado);
+    toast('¡Listo! Marcaste tu camión como llegado', 'exito');
+  } catch (err) { toast(err.message, 'error'); }
+  await cargar();
   const aviso = document.createElement('p');
   aviso.className = 'aviso aviso--oferta'; aviso.setAttribute('role', 'status');
   aviso.innerHTML = `${icono('oferta', { clase: 'icono--lg' })}<span>¿Te sobró carga? <a href="${urlPagina('productor/liquidar.html')}">Véndela con descuento</a> para que no se pierda.</span>`;
   cont.querySelector(`[data-viaje="${b.dataset.llegado}"]`)?.append(aviso);
 });
-pintar();
+
+function cargar() {
+  return cargarPantalla([cont], async () => { await cargarMisViajes(); pintar(); });
+}
+cargar();

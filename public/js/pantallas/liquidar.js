@@ -1,12 +1,9 @@
 import '../ui.js';
-import { sesion } from '../ui.js';
-import { viajesActivosDe, aplicarDescuento, disponible, precioFinal, totalesViaje, formatoLlegada } from '../estado.js';
-import { tarjetaProducto, icono, esc, kg, cop, insigniaEstado, estadoVacio, toast, modal, urlPagina } from '../componentes.js';
+import { viajesActivosDe, liquidar, disponible, precioFinal, cargarMisViajes } from '../estado.js';
+import { tarjetaProducto, icono, esc, kg, cop, insigniaEstado, estadoVacio, toast, modal, urlPagina, cargarPantalla } from '../componentes.js';
 
 const cont = document.getElementById('liquidar');
-const pid = sesion.productorId;
-const activos = viajesActivosDe(pid);
-const viaje0 = activos.find((v) => v.estado === 'Llegó') ?? activos[0] ?? null;
+let viaje0 = null;
 const PORCENTAJES = [10, 20, 30, 50];
 const st = { pct: 30, alcance: 'todo', sel: new Set(), imperfecto: false };
 
@@ -77,9 +74,7 @@ async function activar() {
   const t = objetivos(viaje0);
   const ok = await modal({ titulo: '¿Activar la liquidación?', texto: `<p>Se aplicará <strong>${st.pct}% de descuento</strong> a ${t.length} ${t.length === 1 ? 'producto' : 'productos'}: ${t.map((p) => esc(p.nombre)).join(', ')}.</p><p>Los compradores lo verán de inmediato.</p>`, confirmar: 'Sí, activar', cancelar: 'No, volver', acento: true });
   if (!ok) return;
-  let fallo = null;
-  t.forEach((p) => { const r = aplicarDescuento(viaje0.id, p.id, st.pct, st.imperfecto); if (!r.ok) fallo = r.mensaje; });
-  if (fallo) return toast(fallo, 'error');
+  try { await liquidar(viaje0, t, st.pct, st.imperfecto); } catch (err) { return toast(err.message, 'error'); }
   toast('¡Liquidación activada!', 'exito');
   cont.innerHTML = `<section class="tarjeta pila texto-centro" aria-labelledby="t-ok" data-component="LiquidacionActivada">
     ${icono('check-circulo', { clase: 'icono--xl confirmacion__icono' })}<h2 id="t-ok">¡Liquidación activada!</h2>
@@ -88,4 +83,9 @@ async function activar() {
     <a class="btn btn--secundario btn--bloque" href="${urlPagina('productor/panel.html')}">Ir al inicio</a></section>`;
   cont.querySelector('h2').setAttribute('tabindex', '-1'); cont.querySelector('h2').focus();
 }
-pintar();
+cargarPantalla([cont], async () => {
+  await cargarMisViajes();
+  const activos = viajesActivosDe();
+  viaje0 = activos.find((v) => v.estado === 'Llegó') ?? activos[0] ?? null;
+  pintar();
+});
