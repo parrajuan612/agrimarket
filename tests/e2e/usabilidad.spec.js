@@ -49,3 +49,14 @@ test('H2 · "Mis ventas" se llama igual en el botón, la pestaña y el título',
   await expect(page.getByRole('heading', { level: 1, name: 'Mis ventas' })).toBeVisible();
   await expect(page).toHaveTitle(/Mis ventas/);
 });
+
+test('H5 · el precio viene prellenado, se puede cambiar y lo dice la ayuda', async ({ page }) => {
+  await ingresar(page, JOSE);
+  await page.goto('/productor/nuevo-viaje.html');
+  await page.locator('label.producto-selector', { hasText: 'Papa' }).click();
+  await page.click('#btn-siguiente');
+  await expect(page.locator('#pr-papa')).toHaveValue('2.800');
+  await expect(page.getByText('Precio sugerido, puedes cambiarlo')).toBeVisible();
+  await page.fill('#pr-papa', '3100');
+  await expect(page.locator('#pr-papa')).toHaveValue('3.100');
+});

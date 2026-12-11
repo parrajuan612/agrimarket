@@ -60,7 +60,7 @@ function pintarPaso() {
           ${stepperCantidad({ id: `st-${id}`, max: 5000, paso: 10, valor: estado.kg[id], producto: p.nombre.split(' ')[0].toLowerCase() })}</div>
         <div class="campo" data-component="CampoTexto"><label class="campo__label" for="pr-${id}">Precio por kilo</label>
           <div class="campo__control"><span class="campo__prefijo" aria-hidden="true">$</span><input class="campo__input" id="pr-${id}" inputmode="numeric" autocomplete="off" value="${miles(estado.precio[id])}"></div>
-          <p class="campo__ayuda">Precio sugerido: ${cop(p.precio)} por kilo</p></div></section>`; }).join('')}
+          <p class="campo__ayuda">Precio sugerido, puedes cambiarlo</p></div></section>`; }).join('')}
       <p class="aviso aviso--exito" id="total-kg" aria-live="polite"></p>`;
     const total = () => { const k = estado.sel.reduce((a, id) => a + estado.kg[id], 0); $('total-kg').innerHTML = `${icono('balanza')}<span>Total que llevas: <strong>${kg(k)}</strong></span>`; };
     total();
