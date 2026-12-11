@@ -1,5 +1,5 @@
 import '../ui.js';
-import { misReservas, reservaActiva, cancelarReserva, obtenerViaje, obtenerProductor, minutosParaLlegar, obtenerSesion, cargarMisReservas, reservaCancelable } from '../estado.js';
+import { misReservas, reservaActiva, cancelarReserva, obtenerViaje, obtenerProductor, minutosParaLlegar, cargarMisReservas, reservaCancelable } from '../estado.js';
 import { resumenReserva, hrefConfirmacion } from '../vistas.js';
 import { icono, esc, estadoVacio, toast, modal, urlPagina, cargarPantalla } from '../componentes.js';
 
@@ -55,12 +55,6 @@ $('lista-reservas').addEventListener('click', async (e) => {
   await cargar();
 });
 
-/* Perfil */
-const s = obtenerSesion();
-if (s) {
-  $('perfil-avatar').textContent = s.nombre.split(/\s+/).map((x) => x[0]).slice(0, 2).join('').toUpperCase();
-  $('perfil-datos').textContent = [s.nombre, s.ubicacion].filter(Boolean).join(' · ');
-}
 function cargar() {
   return cargarPantalla([$('lista-reservas')], async () => { await cargarMisReservas(); cargado = true; pintar(); });
 }

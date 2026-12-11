@@ -17,7 +17,7 @@
 </head>
 <body data-rol="consumidor" data-pantalla="C08">
   <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
-  <div data-nav data-nav-activo="perfil"></div>
+  <div data-nav data-nav-activo="reservas"></div>
 
   <header class="encabezado" data-component="Encabezado">
     <button type="button" class="encabezado__btn" data-atras="consumidor/panel.html" aria-label="Volver"><svg class="icono" aria-hidden="true"><use href="../assets/icons.svg#i-atras"/></svg></button>
@@ -31,11 +31,6 @@
       <button type="button" class="pestanas__tab" role="tab" id="tab-historial" aria-controls="lista-reservas" aria-selected="false" tabindex="-1">Historial</button>
     </div>
     <div id="lista-reservas" role="tabpanel" aria-labelledby="tab-activas" class="pila pila--lg" aria-live="polite"></div>
-    <section class="tarjeta perfil" aria-labelledby="t-perfil" data-component="Perfil">
-      <span class="avatar" id="perfil-avatar" aria-hidden="true"></span>
-      <div><h2 id="t-perfil">Mi perfil</h2><p class="texto-suave" id="perfil-datos"></p></div>
-      <button type="button" class="btn btn--secundario" data-cerrar-sesion><svg class="icono" aria-hidden="true"><use href="../assets/icons.svg#i-salir"/></svg>Cerrar sesión</button>
-    </section>
   </main>
 
   <footer class="pie-version con-nav-inferior">AgriMarket · MVP v2</footer>

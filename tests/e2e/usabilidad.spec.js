@@ -70,3 +70,17 @@ test('H6 · el carrito explica que hay una reserva por camión', async ({ page }
   await page.goto('/consumidor/carrito.html');
   await expect(page.getByText('Harás una reserva por cada camión; pagas a cada productor al recibir')).toBeVisible();
 });
+
+test('H7 · "Mis reservas" en la navegación y el perfil en el encabezado', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 760 });
+  await ingresar(page, LAURA);
+  const nav = page.locator('.nav-inferior');
+  await expect(nav.getByRole('link', { name: 'Perfil' })).toHaveCount(0);
+  await nav.getByRole('link', { name: 'Mis reservas' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Mis reservas' })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+  await page.getByRole('button', { name: 'Mi perfil' }).click();
+  await expect(page.getByRole('dialog')).toContainText('Laura Gómez');
+  await page.getByRole('button', { name: 'Cerrar sesión' }).click();
+  await page.waitForURL(/bienvenida/);
+});

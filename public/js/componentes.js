@@ -233,7 +233,7 @@ const NAV = {
     ['viajes', 'Viajes', 'consumidor/viajes.html', 'camion'],
     ['ofertas', 'Ofertas', 'consumidor/ofertas.html', 'oferta'],
     ['carrito', 'Carrito', 'consumidor/carrito.html', 'carrito'],
-    ['perfil', 'Perfil', 'consumidor/reservas.html', 'usuario'],
+    ['reservas', 'Mis reservas', 'consumidor/reservas.html', 'lista'],
   ],
   productor: [
     ['inicio', 'Inicio', 'productor/panel.html', 'inicio'],

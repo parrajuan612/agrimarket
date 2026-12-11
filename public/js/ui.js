@@ -10,7 +10,7 @@
    ========================================================================== */
 import { obtenerSesion, cargarSesion, cerrarSesion } from './sesion.js';
 import { contarCarrito } from './carrito.js';
-import { navInferior, urlPagina, errorConReintento } from './componentes.js';
+import { navInferior, urlPagina, errorConReintento, icono, modal, esc } from './componentes.js';
 
 /* El modo wireframe es una preferencia visual y se guarda aparte. */
 const CLAVE_WF = 'agm_wireframe';
@@ -51,6 +51,22 @@ export function exigirSesion(rol) {
 }
 export async function salir() { await cerrarSesion(); irA('bienvenida.html'); }
 
+/* ---- H7: el perfil del comprador está en el encabezado ----------------- */
+function montarPerfil(sesion) {
+  const encabezado = document.querySelector('.encabezado');
+  if (!encabezado) return;
+  const boton = document.createElement('button');
+  boton.type = 'button';
+  boton.className = 'encabezado__btn encabezado__perfil';
+  boton.setAttribute('aria-label', 'Mi perfil');
+  boton.innerHTML = icono('usuario');
+  boton.addEventListener('click', async () => {
+    const cerrar = await modal({ titulo: 'Mi perfil', texto: `<p><strong>${esc(sesion.nombre)}</strong><br>${esc(sesion.ubicacion || '')}</p>`, confirmar: 'Cerrar sesión', cancelar: 'Volver' });
+    if (cerrar) salir();
+  });
+  encabezado.append(boton);
+}
+
 /* ---- Contador del carrito ---------------------------------------------- */
 export function actualizarContadorCarrito() {
   const n = contarCarrito();
@@ -73,6 +89,7 @@ export async function iniciarPagina() {
     if (!sesion) return null;
   }
   aplicarTemaProductor(rol === 'productor');
+  if (rol === 'consumidor') montarPerfil(sesion);
 
   document.querySelectorAll('[data-nav]').forEach((hueco) => {
     if (rol === 'publico') return;

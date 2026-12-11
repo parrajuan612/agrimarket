@@ -339,3 +339,6 @@ details.tabla-detalle > summary { cursor: pointer; font-weight: var(--peso-etiqu
   .encabezado__logo { display: none; }
   .encabezado--panel .encabezado__titulo { position: static; width: auto; height: auto; clip-path: none; padding-inline: var(--esp-2); }
 }
+
+/* ---- H7: botón de perfil en el encabezado ------------------------------- */
+.encabezado__perfil { margin-left: auto; }
