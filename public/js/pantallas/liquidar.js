@@ -1,5 +1,5 @@
 import '../ui.js';
-import { viajesActivosDe, liquidar, disponible, precioFinal, cargarMisViajes } from '../estado.js';
+import { viajesActivosDe, liquidar, disponible, precioFinal, cargarMisViajes, marcarLlegado } from '../estado.js';
 import { tarjetaProducto, icono, esc, kg, cop, insigniaEstado, estadoVacio, toast, modal, urlPagina, cargarPantalla } from '../componentes.js';
 
 const cont = document.getElementById('liquidar');
@@ -18,7 +18,7 @@ function pintar() {
   }
   if (v.estado !== 'Llegó') {
     cont.innerHTML = `<p class="aviso aviso--alerta">${icono('alerta', { clase: 'icono--lg' })}<span><strong>Solo puedes liquidar cuando el camión ya llegó.</strong> Tu viaje está <em>${v.estado.toLowerCase()}</em>.</span></p>
-      <a class="btn btn--primario btn--bloque" href="${urlPagina('productor/mis-viajes.html')}">${icono('camion')}Ir a Mis viajes</a>`;
+      <button type="button" class="btn btn--primario btn--bloque" id="ya-llegue">${icono('llegada')}Ya llegué: marcar llegada</button>`;
     return;
   }
   const stock = conStock(v);
@@ -63,12 +63,25 @@ cont.addEventListener('click', (e) => {
   const b = e.target.closest('[data-pct]');
   if (b) { st.pct = Number(b.dataset.pct); cont.querySelectorAll('[data-pct]').forEach((x) => { const on = x === b; x.setAttribute('aria-pressed', on); x.classList.toggle('btn--acento', on); x.classList.toggle('btn--secundario', !on); }); previa(); }
   if (e.target.closest('#activar')) activar();
+  if (e.target.closest('#ya-llegue')) marcarLlegada();
 });
 cont.addEventListener('change', (e) => {
   if (e.target.name === 'alcance') { st.alcance = e.target.value; st.tocado = false; if (st.alcance === 'elegir') conStock(viaje0).forEach((p) => st.sel.add(p.id)); document.getElementById('elegir-prod').classList.toggle('oculto', st.alcance !== 'elegir'); cont.querySelectorAll('[data-prod]').forEach((c) => { c.checked = st.sel.has(c.dataset.prod); }); previa(); }
   if (e.target.dataset.prod) { e.target.checked ? st.sel.add(e.target.dataset.prod) : st.sel.delete(e.target.dataset.prod); st.tocado = true; previa(); }
   if (e.target.id === 'imperfecto') { st.imperfecto = e.target.checked; previa(); }
 });
+
+/* H3: marcar la llegada sin salir de la pantalla. */
+async function marcarLlegada() {
+  const ok = await modal({ titulo: '¿Ya llegó tu camión?', texto: '<p>Los compradores verán que ya llegaste y podrás liquidar lo que te sobre.</p>', confirmar: 'Sí, ya llegué', cancelar: 'Todavía no' });
+  if (!ok) return;
+  const id = viaje0.id;
+  try {
+    await marcarLlegado(id);
+    toast('¡Listo! Marcaste tu camión como llegado', 'exito');
+  } catch (err) { toast(err.message, 'error'); }
+  await cargar(id);
+}
 
 async function activar() {
   const t = objetivos(viaje0);
@@ -83,9 +96,13 @@ async function activar() {
     <a class="btn btn--secundario btn--bloque" href="${urlPagina('productor/panel.html')}">Ir al inicio</a></section>`;
   cont.querySelector('h2').setAttribute('tabindex', '-1'); cont.querySelector('h2').focus();
 }
-cargarPantalla([cont], async () => {
-  await cargarMisViajes();
-  const activos = viajesActivosDe();
-  viaje0 = activos.find((v) => v.estado === 'Llegó') ?? activos[0] ?? null;
-  pintar();
-});
+/** `preferido`: viaje que se quiere seguir mostrando. */
+function cargar(preferido) {
+  return cargarPantalla([cont], async () => {
+    await cargarMisViajes();
+    const activos = viajesActivosDe();
+    viaje0 = activos.find((v) => v.id === preferido) ?? activos.find((v) => v.estado === 'Llegó') ?? activos[0] ?? null;
+    pintar();
+  });
+}
+cargar();
