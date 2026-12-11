@@ -21,8 +21,10 @@ Formato: qué salió bien, qué mejorar y acciones. Son borradores: el autor deb
   - El prototipo v1 se pudo recuperar desde la versión publicada en Netlify.
   - Las reglas del negocio quedaron en el servidor y con pruebas, incluida la reserva simultánea del último kilo.
   - La revisión con axe encontró dos problemas de accesibilidad que no se veían a simple vista.
+  - Probar la aplicación ya publicada, a tamaño de celular, destapó que Liquidar se salía del ancho y no dejaba pulsar el botón; se corrigió.
 - **Mejorar:**
   - El repositorio remoto se creó tarde: durante las primeras fases el código solo estaba en un equipo, el mismo riesgo del Sprint 2.
   - El despliegue quedó para después de la integración, aunque el plan lo ponía antes.
+  - Las pruebas de ancho solo revisaban cada pantalla en su estado inicial; hay que probar también los estados que aparecen al usarla.
   - Se recortaron los reportes con datos reales (R05) para cumplir la fecha.
 - **Acciones:** crear el remoto y el despliegue en el primer día del siguiente proyecto; completar esta sección con lo que salga de las pruebas de usabilidad.

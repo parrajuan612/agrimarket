@@ -6,7 +6,7 @@ Proyecto de Análisis y Diseño de Sistemas · Universidad Iberoamericana · Doc
 
 ## Estado
 
-MVP funcional (Sprint 3): el frontend consume una API REST, los datos se guardan en SQLite y están aplicadas las mejoras de usabilidad H1–H8 ([cambios](CHANGELOG.md)). Pendiente: publicarlo en Render y hacer las pruebas de usabilidad.
+MVP funcional (Sprint 3): el frontend consume una API REST, los datos se guardan en SQLite y están aplicadas las mejoras de usabilidad H1–H8 ([cambios](CHANGELOG.md)). Está publicado en Render. Pendiente: las pruebas de usabilidad.
 
 ## Cómo ejecutarlo
 
@@ -61,5 +61,6 @@ Prefijo `/api`, JSON, autenticación con `Authorization: Bearer <token>`. Los er
 
 ## Enlaces
 
-- Aplicación publicada: pendiente
+- Aplicación publicada: https://agrimarket-hrx6.onrender.com (plan gratuito: tras un rato sin uso, la primera carga puede tardar cerca de un minuto)
+- Tablero: https://github.com/users/parrajuan612/projects/1
 - Video: pendiente

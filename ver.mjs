@@ -1,0 +1,16 @@
+import { chromium } from '@playwright/test';
+const U = 'http://localhost:3188';
+const b = await chromium.launch({ channel: 'chrome' });
+await fetch(U + '/api/demo/reiniciar', { method: 'POST' });
+const p = await b.newPage({ viewport: { width: 360, height: 800 } });
+await p.goto(U + '/login.html'); await p.fill('#celular', '3105550101'); await p.click('#form-celular [type=submit]');
+await p.locator('#form-otp').waitFor();
+for (const [i, n] of [...'1234'].entries()) await p.fill(`#otp-${i + 1}`, n);
+await p.click('#form-otp [type=submit]'); await p.waitForURL(/panel/);
+await p.goto(U + '/productor/liquidar.html', { waitUntil: 'networkidle' });
+await p.getByRole('button', { name: /Ya llegué/ }).click(); await p.waitForTimeout(1000);
+const si = p.getByRole('button', { name: /^Sí/ }); if (await si.count()) await si.click();
+await p.locator('#activar').waitFor(); await p.locator('#imperfecto').check(); await p.waitForTimeout(300);
+console.log(await p.evaluate(() => ({ doc: document.documentElement.scrollWidth, anchos: [...document.querySelectorAll('main, main *')].filter((e) => e.getBoundingClientRect().right > 345 || e.scrollWidth > e.clientWidth + 1).slice(0, 30).map((e) => { const c = getComputedStyle(e); return `${e.tagName}.${e.getAttribute('class')} w=${Math.round(e.getBoundingClientRect().width)} r=${Math.round(e.getBoundingClientRect().right)} sw=${e.scrollWidth} min=${c.minWidth} ${c.whiteSpace}`; }) })));
+await p.screenshot({ path: process.argv[2] + '/liq360.png', fullPage: true });
+await b.close();
