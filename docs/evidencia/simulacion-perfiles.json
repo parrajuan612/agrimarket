@@ -1,0 +1,673 @@
+[
+ {
+  "perfil": "A",
+  "nombre": "Adulto mayor (63), ve poco y es poco ágil con el celular",
+  "escala": 2,
+  "tareas": [
+   {
+    "id": "T1",
+    "texto": "Ingresar como comprador con el celular y el código",
+    "exito": true,
+    "error": null,
+    "toques": 2,
+    "textos": 14,
+    "auditorias": [
+     {
+      "pantalla": "panel del comprador",
+      "desborde": 0,
+      "pequenos": [],
+      "cortados": [
+       "Inicio",
+       "¿Qué necesitas?",
+       "Cargando…"
+      ],
+      "minLetra": 16
+     }
+    ],
+    "ms": 1214
+   },
+   {
+    "id": "T2",
+    "texto": "Encontrar un viaje y abrir su detalle",
+    "exito": true,
+    "error": null,
+    "toques": 1,
+    "textos": 0,
+    "auditorias": [
+     {
+      "pantalla": "viajes",
+      "desborde": 0,
+      "pequenos": [],
+      "cortados": [
+       "Buscar camiones o productos",
+       "Cargando…"
+      ],
+      "minLetra": 16
+     },
+     {
+      "pantalla": "detalle del viaje",
+      "desborde": 0,
+      "pequenos": [],
+      "cortados": [],
+      "minLetra": 16
+     }
+    ],
+    "ms": 256
+   },
+   {
+    "id": "T3",
+    "texto": "Reservar 3 kg de papa y obtener el código",
+    "exito": true,
+    "error": null,
+    "toques": 4,
+    "textos": 1,
+    "auditorias": [
+     {
+      "pantalla": "carrito",
+      "desborde": 0,
+      "pequenos": [],
+      "cortados": [
+       "Cargando…"
+      ],
+      "minLetra": 16
+     },
+     {
+      "pantalla": "checkout",
+      "desborde": 0,
+      "pequenos": [],
+      "cortados": [
+       "(completado)",
+       "(paso actual)"
+      ],
+      "minLetra": 16
+     },
+     {
+      "pantalla": "confirmación",
+      "desborde": 0,
+      "pequenos": [],
+      "cortados": [
+       "Productos de la reserva AGM-2026-0007"
+      ],
+      "minLetra": 16
+     }
+    ],
+    "ms": 513
+   },
+   {
+    "id": "T4",
+    "texto": "Encontrar la reserva en \"Mis reservas\"",
+    "exito": true,
+    "error": null,
+    "toques": 1,
+    "textos": 0,
+    "auditorias": [
+     {
+      "pantalla": "mis reservas",
+      "desborde": 0,
+      "pequenos": [],
+      "cortados": [],
+      "minLetra": 16
+     }
+    ],
+    "ms": 304
+   },
+   {
+    "id": "T5",
+    "texto": "Pedir más kilos de los que quedan y entender el aviso",
+    "exito": true,
+    "error": null,
+    "toques": 4,
+    "textos": 2,
+    "auditorias": [
+     {
+      "pantalla": "aviso de kilos",
+      "desborde": 0,
+      "pequenos": [],
+      "cortados": [
+       "(completado)",
+       "(paso actual)"
+      ],
+      "minLetra": 16
+     }
+    ],
+    "ms": 407
+   },
+   {
+    "id": "T6",
+    "texto": "Productor: ingresar y publicar un viaje",
+    "exito": true,
+    "error": null,
+    "toques": 6,
+    "textos": 21,
+    "auditorias": [
+     {
+      "pantalla": "panel del productor",
+      "desborde": 0,
+      "pequenos": [],
+      "cortados": [
+       "Inicio",
+       "Cargando…"
+      ],
+      "minLetra": 16
+     },
+     {
+      "pantalla": "nuevo viaje, paso 1",
+      "desborde": 0,
+      "pequenos": [],
+      "cortados": [
+       "(paso actual)",
+       "(pendiente)",
+       "Productos que llevas"
+      ],
+      "minLetra": 16
+     },
+     {
+      "pantalla": "paso 2",
+      "desborde": 0,
+      "pequenos": [],
+      "cortados": [
+       "(completado)",
+       "(paso actual)",
+       "(pendiente)"
+      ],
+      "minLetra": 16
+     },
+     {
+      "pantalla": "viaje publicado",
+      "desborde": 0,
+      "pequenos": [],
+      "cortados": [
+       "(completado)",
+       "(paso actual)"
+      ],
+      "minLetra": 16
+     }
+    ],
+    "ms": 1544
+   },
+   {
+    "id": "T7",
+    "texto": "Productor: marcar la llegada y activar una liquidación",
+    "exito": true,
+    "error": null,
+    "toques": 4,
+    "textos": 0,
+    "auditorias": [
+     {
+      "pantalla": "mis viajes",
+      "desborde": 0,
+      "pequenos": [],
+      "cortados": [
+       "Cargando…"
+      ],
+      "minLetra": 16
+     },
+     {
+      "pantalla": "liquidar",
+      "desborde": 0,
+      "pequenos": [],
+      "cortados": [
+       "Antes"
+      ],
+      "minLetra": 16
+     },
+     {
+      "pantalla": "liquidación activada",
+      "desborde": 0,
+      "pequenos": [],
+      "cortados": [],
+      "minLetra": 16
+     }
+    ],
+    "ms": 414
+   }
+  ]
+ },
+ {
+  "perfil": "B",
+  "nombre": "Adulta (56), usa bien el celular pero ve poco",
+  "escala": 1.5,
+  "tareas": [
+   {
+    "id": "T1",
+    "texto": "Ingresar como comprador con el celular y el código",
+    "exito": true,
+    "error": null,
+    "toques": 2,
+    "textos": 14,
+    "auditorias": [
+     {
+      "pantalla": "panel del comprador",
+      "desborde": 0,
+      "pequenos": [],
+      "cortados": [
+       "Inicio",
+       "¿Qué necesitas?",
+       "Cargando…"
+      ],
+      "minLetra": 16
+     }
+    ],
+    "ms": 1186
+   },
+   {
+    "id": "T2",
+    "texto": "Encontrar un viaje y abrir su detalle",
+    "exito": true,
+    "error": null,
+    "toques": 1,
+    "textos": 0,
+    "auditorias": [
+     {
+      "pantalla": "viajes",
+      "desborde": 0,
+      "pequenos": [],
+      "cortados": [
+       "Buscar camiones o productos",
+       "Cargando…"
+      ],
+      "minLetra": 16
+     },
+     {
+      "pantalla": "detalle del viaje",
+      "desborde": 0,
+      "pequenos": [],
+      "cortados": [],
+      "minLetra": 16
+     }
+    ],
+    "ms": 216
+   },
+   {
+    "id": "T3",
+    "texto": "Reservar 3 kg de papa y obtener el código",
+    "exito": true,
+    "error": null,
+    "toques": 4,
+    "textos": 1,
+    "auditorias": [
+     {
+      "pantalla": "carrito",
+      "desborde": 0,
+      "pequenos": [],
+      "cortados": [
+       "Cargando…"
+      ],
+      "minLetra": 16
+     },
+     {
+      "pantalla": "checkout",
+      "desborde": 0,
+      "pequenos": [],
+      "cortados": [
+       "(completado)",
+       "(paso actual)"
+      ],
+      "minLetra": 16
+     },
+     {
+      "pantalla": "confirmación",
+      "desborde": 0,
+      "pequenos": [],
+      "cortados": [
+       "Productos de la reserva AGM-2026-0007"
+      ],
+      "minLetra": 16
+     }
+    ],
+    "ms": 481
+   },
+   {
+    "id": "T4",
+    "texto": "Encontrar la reserva en \"Mis reservas\"",
+    "exito": true,
+    "error": null,
+    "toques": 1,
+    "textos": 0,
+    "auditorias": [
+     {
+      "pantalla": "mis reservas",
+      "desborde": 0,
+      "pequenos": [],
+      "cortados": [],
+      "minLetra": 16
+     }
+    ],
+    "ms": 285
+   },
+   {
+    "id": "T5",
+    "texto": "Pedir más kilos de los que quedan y entender el aviso",
+    "exito": true,
+    "error": null,
+    "toques": 4,
+    "textos": 2,
+    "auditorias": [
+     {
+      "pantalla": "aviso de kilos",
+      "desborde": 0,
+      "pequenos": [],
+      "cortados": [
+       "(completado)",
+       "(paso actual)"
+      ],
+      "minLetra": 16
+     }
+    ],
+    "ms": 385
+   },
+   {
+    "id": "T6",
+    "texto": "Productor: ingresar y publicar un viaje",
+    "exito": true,
+    "error": null,
+    "toques": 6,
+    "textos": 21,
+    "auditorias": [
+     {
+      "pantalla": "panel del productor",
+      "desborde": 0,
+      "pequenos": [],
+      "cortados": [
+       "Inicio",
+       "Cargando…"
+      ],
+      "minLetra": 16
+     },
+     {
+      "pantalla": "nuevo viaje, paso 1",
+      "desborde": 0,
+      "pequenos": [],
+      "cortados": [
+       "(paso actual)",
+       "(pendiente)",
+       "Productos que llevas"
+      ],
+      "minLetra": 16
+     },
+     {
+      "pantalla": "paso 2",
+      "desborde": 0,
+      "pequenos": [],
+      "cortados": [
+       "(completado)",
+       "(paso actual)",
+       "(pendiente)"
+      ],
+      "minLetra": 16
+     },
+     {
+      "pantalla": "viaje publicado",
+      "desborde": 0,
+      "pequenos": [],
+      "cortados": [
+       "(completado)",
+       "(paso actual)"
+      ],
+      "minLetra": 16
+     }
+    ],
+    "ms": 1510
+   },
+   {
+    "id": "T7",
+    "texto": "Productor: marcar la llegada y activar una liquidación",
+    "exito": true,
+    "error": null,
+    "toques": 4,
+    "textos": 0,
+    "auditorias": [
+     {
+      "pantalla": "mis viajes",
+      "desborde": 0,
+      "pequenos": [],
+      "cortados": [
+       "Cargando…"
+      ],
+      "minLetra": 16
+     },
+     {
+      "pantalla": "liquidar",
+      "desborde": 0,
+      "pequenos": [],
+      "cortados": [
+       "Antes"
+      ],
+      "minLetra": 16
+     },
+     {
+      "pantalla": "liquidación activada",
+      "desborde": 0,
+      "pequenos": [],
+      "cortados": [],
+      "minLetra": 16
+     }
+    ],
+    "ms": 399
+   }
+  ]
+ },
+ {
+  "perfil": "C",
+  "nombre": "Adulta joven (35), nativa digital",
+  "escala": 1,
+  "tareas": [
+   {
+    "id": "T1",
+    "texto": "Ingresar como comprador con el celular y el código",
+    "exito": true,
+    "error": null,
+    "toques": 2,
+    "textos": 14,
+    "auditorias": [
+     {
+      "pantalla": "panel del comprador",
+      "desborde": 0,
+      "pequenos": [],
+      "cortados": [
+       "Inicio",
+       "¿Qué necesitas?"
+      ],
+      "minLetra": 16
+     }
+    ],
+    "ms": 1211
+   },
+   {
+    "id": "T2",
+    "texto": "Encontrar un viaje y abrir su detalle",
+    "exito": true,
+    "error": null,
+    "toques": 1,
+    "textos": 0,
+    "auditorias": [
+     {
+      "pantalla": "viajes",
+      "desborde": 0,
+      "pequenos": [],
+      "cortados": [
+       "Buscar camiones o productos",
+       "Cargando…"
+      ],
+      "minLetra": 14
+     },
+     {
+      "pantalla": "detalle del viaje",
+      "desborde": 0,
+      "pequenos": [],
+      "cortados": [],
+      "minLetra": 14
+     }
+    ],
+    "ms": 214
+   },
+   {
+    "id": "T3",
+    "texto": "Reservar 3 kg de papa y obtener el código",
+    "exito": true,
+    "error": null,
+    "toques": 4,
+    "textos": 1,
+    "auditorias": [
+     {
+      "pantalla": "carrito",
+      "desborde": 0,
+      "pequenos": [],
+      "cortados": [
+       "Cargando…"
+      ],
+      "minLetra": 14
+     },
+     {
+      "pantalla": "checkout",
+      "desborde": 0,
+      "pequenos": [],
+      "cortados": [
+       "(completado)",
+       "(paso actual)"
+      ],
+      "minLetra": 14
+     },
+     {
+      "pantalla": "confirmación",
+      "desborde": 0,
+      "pequenos": [],
+      "cortados": [
+       "Productos de la reserva AGM-2026-0007"
+      ],
+      "minLetra": 14
+     }
+    ],
+    "ms": 611
+   },
+   {
+    "id": "T4",
+    "texto": "Encontrar la reserva en \"Mis reservas\"",
+    "exito": true,
+    "error": null,
+    "toques": 1,
+    "textos": 0,
+    "auditorias": [
+     {
+      "pantalla": "mis reservas",
+      "desborde": 0,
+      "pequenos": [],
+      "cortados": [],
+      "minLetra": 14
+     }
+    ],
+    "ms": 269
+   },
+   {
+    "id": "T5",
+    "texto": "Pedir más kilos de los que quedan y entender el aviso",
+    "exito": true,
+    "error": null,
+    "toques": 4,
+    "textos": 2,
+    "auditorias": [
+     {
+      "pantalla": "aviso de kilos",
+      "desborde": 0,
+      "pequenos": [],
+      "cortados": [
+       "(completado)",
+       "(paso actual)"
+      ],
+      "minLetra": 14
+     }
+    ],
+    "ms": 503
+   },
+   {
+    "id": "T6",
+    "texto": "Productor: ingresar y publicar un viaje",
+    "exito": true,
+    "error": null,
+    "toques": 6,
+    "textos": 21,
+    "auditorias": [
+     {
+      "pantalla": "panel del productor",
+      "desborde": 0,
+      "pequenos": [],
+      "cortados": [
+       "Inicio",
+       "Cargando…"
+      ],
+      "minLetra": 16
+     },
+     {
+      "pantalla": "nuevo viaje, paso 1",
+      "desborde": 0,
+      "pequenos": [],
+      "cortados": [
+       "(paso actual)",
+       "(pendiente)",
+       "Productos que llevas"
+      ],
+      "minLetra": 16
+     },
+     {
+      "pantalla": "paso 2",
+      "desborde": 0,
+      "pequenos": [],
+      "cortados": [
+       "(completado)",
+       "(paso actual)",
+       "(pendiente)"
+      ],
+      "minLetra": 16
+     },
+     {
+      "pantalla": "viaje publicado",
+      "desborde": 0,
+      "pequenos": [],
+      "cortados": [
+       "(completado)",
+       "(paso actual)"
+      ],
+      "minLetra": 16
+     }
+    ],
+    "ms": 1602
+   },
+   {
+    "id": "T7",
+    "texto": "Productor: marcar la llegada y activar una liquidación",
+    "exito": true,
+    "error": null,
+    "toques": 4,
+    "textos": 0,
+    "auditorias": [
+     {
+      "pantalla": "mis viajes",
+      "desborde": 0,
+      "pequenos": [],
+      "cortados": [
+       "Cargando…"
+      ],
+      "minLetra": 16
+     },
+     {
+      "pantalla": "liquidar",
+      "desborde": 0,
+      "pequenos": [],
+      "cortados": [
+       "Antes"
+      ],
+      "minLetra": 16
+     },
+     {
+      "pantalla": "liquidación activada",
+      "desborde": 0,
+      "pequenos": [],
+      "cortados": [],
+      "minLetra": 16
+     }
+    ],
+    "ms": 382
+   }
+  ]
+ }
+]

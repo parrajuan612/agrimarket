@@ -22,7 +22,7 @@ Columnas del tablero: **Backlog · Sprint 3 · En progreso · En revisión · He
 | S3-08 | Mejoras de usabilidad H1–H8 | 3 | usabilidad | Hecho |
 | S3-09 | Pruebas automatizadas y accesibilidad | 3 | infra | Hecho |
 | S3-10 | Despliegue en Render | 3 | infra | Hecho |
-| S3-11 | Pruebas de usabilidad del MVP | 3 | usabilidad | Sprint 3 |
+| S3-11 | Pruebas de usabilidad del MVP (simulación por perfiles; falta probar con personas) | 3 | usabilidad | En revisión |
 | S3-12 | Artefactos UX v2 | 3 | docs | Hecho |
 | S3-13 | Video y documentación consolidada | 3 | docs | Sprint 3 |
 | B-01 | SMS real (Twilio u operador local) | Futuro | infra | Backlog |

@@ -69,3 +69,8 @@
 - La tarjeta de viaje agotado ya no usa transparencia (el contraste no cumplía): se distingue con fondo crema y la insignia "Agotado".
 - Las tablas con desplazamiento reciben el foco del teclado y tienen nombre accesible.
 - axe se ejecuta en todas las pantallas a 360 y 1440 px; el desplazamiento horizontal se revisa además a 768 px (`tests/e2e/calidad.spec.js`).
+
+## Pruebas de usabilidad simuladas
+
+- Sin tiempo para pruebas con personas, se hizo un recorrido cognitivo simulado con tres perfiles (`scripts/simulacion-perfiles.mjs`). No se inventan tiempos, puntajes ni comentarios; el documento lo declara como simulación.
+- Hallazgos H9–H13 corregidos con cambios mínimos de CSS. Las etiquetas de la barra inferior no crecen más de 16 px.

@@ -6,7 +6,7 @@ Proyecto de Análisis y Diseño de Sistemas · Universidad Iberoamericana · Doc
 
 ## Estado
 
-MVP funcional (Sprint 3): el frontend consume una API REST, los datos se guardan en SQLite y están aplicadas las mejoras de usabilidad H1–H8 ([cambios](CHANGELOG.md)). Está publicado en Render. Pendiente: las pruebas de usabilidad.
+MVP funcional (Sprint 3): el frontend consume una API REST, los datos se guardan en SQLite y están aplicadas las mejoras de usabilidad H1–H8 ([cambios](CHANGELOG.md)). Está publicado en Render. Las pruebas de usabilidad fueron una simulación por perfiles ([resultados](docs/pruebas-usabilidad.md)); faltan pruebas con personas.
 
 ## Cómo ejecutarlo
 
