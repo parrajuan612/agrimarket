@@ -132,7 +132,7 @@
 
 /* Secciones con cabecera y enlace */
 .seccion { display: flex; flex-direction: column; gap: var(--esp-3); }
-.seccion__cabecera { display: flex; align-items: baseline; justify-content: space-between; gap: var(--esp-3); }
+.seccion__cabecera { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: var(--esp-3); }
 .seccion__cabecera h2 { margin: 0; }
 .seccion__cabecera a { font-weight: var(--peso-etiqueta); white-space: nowrap; }
 
@@ -234,7 +234,7 @@ fieldset.tarjeta > legend + * { clear: both; }
 .tema-productor .stepper-cantidad__valor { min-height: var(--tactil-productor); width: var(--ancho-stepper-productor); }
 .tema-productor .chip { font-size: var(--texto-base); }
 .chip--grande { min-height: var(--tactil-productor) !important; padding-inline: var(--esp-5) !important; font-size: var(--texto-lg) !important; }
-.rejilla--productos { display: grid; gap: var(--esp-3); grid-template-columns: repeat(2, 1fr); border: 0; padding: 0; margin: 0; min-width: 0; }
+.rejilla--productos { display: grid; gap: var(--esp-3); grid-template-columns: repeat(2, minmax(0, 1fr)); border: 0; padding: 0; margin: 0; min-width: 0; }
 @media (min-width: 768px) { .rejilla--productos { grid-template-columns: repeat(4, 1fr); } }
 .producto-selector__check { display: none; align-items: center; gap: var(--esp-1); font-size: var(--texto-xs); color: var(--color-primario-800); }
 .producto-selector input:checked + .producto-selector__tarjeta .producto-selector__check { display: inline-flex; }
@@ -247,7 +247,7 @@ fieldset.tarjeta > legend + * { clear: both; }
 .pedido__check input { width: var(--icono-lg); height: var(--icono-lg); }
 .viaje-activo h3 { display: flex; align-items: center; gap: var(--esp-2); flex-wrap: wrap; margin: 0; }
 .descuentos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--esp-2); }
-.btn--descuento { font-size: var(--texto-xl); padding-inline: var(--esp-1); }
+.btn--descuento { font-size: min(var(--texto-xl), 24px); padding-inline: var(--esp-1); }
 .rejilla--kpi { display: grid; gap: var(--esp-3); grid-template-columns: 1fr 1fr; }
 .rejilla--kpi .kpi .icono { color: var(--color-primario-700); }
 .rejilla--kpi .kpi__cifra { font-size: var(--texto-2xl); }

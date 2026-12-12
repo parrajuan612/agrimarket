@@ -74,7 +74,7 @@ a:hover { color: var(--color-primario-800); }
 .contenedor--lectura { max-width: var(--ancho-lectura); }
 
 /* Deja espacio para la NavInferior fija en móvil */
-.con-nav-inferior { padding-bottom: calc(var(--alto-nav-inferior) + var(--esp-5)); }
+.con-nav-inferior { padding-bottom: calc(var(--alto-nav-inferior) + var(--esp-5) + var(--texto-xs)); } /* la barra crece si la letra es grande */
 @media (min-width: 1200px) {
   .con-nav-inferior { padding-bottom: var(--esp-6); }
 }
